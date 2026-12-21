@@ -1,0 +1,12 @@
+# IDSL dependencies — versions verified in the development environment
+# (Python 3.11). The five lecturer-required libraries are marked ★.
+numpy==2.4.6          # ★ numerical arrays / class statistics
+pandas==3.1.2         # ★ tabular data / CSV import-export
+matplotlib==3.11.2    # ★ plotting / report figures
+scikit-learn==1.9.1   # ★ machine learning (separated demo only)
+seaborn==0.13.2       # ★ statistical visualisation
+streamlit==1.69.0     # interactive application UI
+plotly==7.2.0         # interactive charts in the UI
+pytest==9.2.0         # automated testing
+python-docx==1.2.0    # DOCX academic report generation
+Pillow==13.0.0        # image handling for report figures
