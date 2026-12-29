@@ -9,7 +9,7 @@ ENGINE = GradingEngine()
 
 
 def graded(scores):
-    recs = [StudentRecord(f"S{i}", f"Student {i}", s) for i, s in enumerate(scores)]
+    recs = [StudentRecord(f"IDSL{i:03d}", f"Student {i}", s) for i, s in enumerate(scores)]
     return ENGINE.grade_many(recs)
 
 
@@ -29,7 +29,7 @@ def test_summarise_empty_raises():
 def test_csv_export_import_roundtrip():
     g = graded([87, 42])
     text = export_csv(g)
-    assert "IDSL" not in text  # data-driven, no hardcoding
+    assert "Student 0" in text  # data-driven, no hardcoding
     assert "87" in text and ",A," in text
     records, errors = import_csv(text)
     assert errors == []
@@ -38,16 +38,18 @@ def test_csv_export_import_roundtrip():
 
 def test_csv_import_validation_and_duplicates():
     text = ("student_id,name,score\n"
-            "S1,Ada,80\n"
-            "S2,Bola,not-a-number\n"
-            "S1,Ada Again,90\n"
-            "S3,,50\n"
-            "S4,Chidi,150\n"
-            "S5,Dara,\n")
+            "IDSL001,Ada,80\n"
+            "IDSL002,Bola,not-a-number\n"
+            "IDSL001,Ada Again,90\n"
+            "IDSL003,,50\n"
+            "IDSL004,Chidi,150\n"
+            "IDSL005,Dara,\n"
+            "IDSL01,Tunde,70\n")
     records, errors = import_csv(text)
-    assert [r.student_id for r in records] == ["S1"]
-    assert len(errors) == 5
+    assert [r.student_id for r in records] == ["IDSL001"]
+    assert len(errors) == 6
     assert any("duplicate" in e for e in errors)
+    assert any("IDSL001 format" in e for e in errors)  # IDSL01 rejected: wrong format
 
 
 def test_csv_import_missing_column():

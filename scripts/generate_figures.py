@@ -35,14 +35,27 @@ scores = [g.score for g in graded]
 # 1-2 charts
 save_static_charts(summary.grade_distribution, scores, str(OUT / "figure"))
 
-# 3 grading scale bar
-fig, ax = plt.subplots(figsize=(8, 2.6))
+# 3 grading scale bar - narrow bands (E, D) get staggered labels below
+# the bar so nothing is congested: grade letter inside, range outside.
+fig, ax = plt.subplots(figsize=(10, 3.4))
 colors = {"A": "#1E8449", "B": "#2E86AB", "C": "#7FB3D5", "D": "#F2C14E", "E": "#E67E22", "F": "#C0392B"}
 for b in default_policy().bands:
-    ax.barh(0, b.max_score - b.min_score + 1, left=b.min_score, color=colors[b.grade], edgecolor="white")
-    ax.text((b.min_score + b.max_score) / 2, 0, f"{b.grade}\n{b.min_score:g}-{b.max_score:g}", ha="center", va="center", color="white", fontsize=9, weight="bold")
-ax.set_xlim(0, 100); ax.set_ylim(-0.7, 0.7); ax.set_yticks([]); ax.set_xlabel("Score")
-ax.set_title("IDSL Default Grading Scale (proposed, editable policy)")
+    width = b.max_score - b.min_score + 1
+    centre = (b.min_score + b.max_score) / 2
+    ax.barh(0, width, left=b.min_score, height=0.52, color=colors[b.grade], edgecolor="white", linewidth=1.2)
+    ax.text(centre, 0, b.grade, ha="center", va="center", color="white", fontsize=13, weight="bold")
+    if width >= 12:  # wide band: range fits inside, under the letter never used
+        ax.text(centre, -0.48, f"{b.min_score:g}-{b.max_score:g}", ha="center", va="center",
+                color="#16222E", fontsize=10, weight="bold")
+    else:  # narrow band (E, D): staggered range labels below with a leader line
+        y = -0.62 if b.grade == "D" else -1.02
+        ax.plot([centre, centre], [-0.26, y + 0.14], color="#5A6B7B", lw=1)
+        ax.text(centre, y, f"{b.min_score:g}-{b.max_score:g}", ha="center", va="center",
+                color="#16222E", fontsize=10, weight="bold")
+ax.set_xlim(0, 100); ax.set_ylim(-1.35, 0.55); ax.set_yticks([])
+ax.set_xticks([0, 20, 40, 60, 80, 100]); ax.tick_params(axis="x", labelsize=9)
+ax.set_xlabel("Score", fontsize=11)
+ax.set_title("IDSL Default Grading Scale (proposed, editable policy)", fontsize=12)
 fig.tight_layout(); fig.savefig(OUT / "figure_grading_scale.png", dpi=200); plt.close(fig)
 
 # 4 traffic lamps panel (real simulator states)

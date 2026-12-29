@@ -9,7 +9,7 @@ from app.traffic.simulator import PhaseConfig, TrafficSimulator
 
 
 def test_grading_pipeline_end_to_end():
-    csv_text = "student_id,name,score\nS1,Ada,95\nS2,Bola,61\nS3,Chidi,20\n"
+    csv_text = "student_id,name,score\nIDSL001,Ada,95\nIDSL002,Bola,61\nIDSL003,Chidi,20\n"
     records, errors = import_csv(csv_text)
     assert errors == []
     graded = GradingEngine().grade_many(records)

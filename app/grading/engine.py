@@ -7,13 +7,33 @@ the reason the rule matched. No decision is a black box.
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 
 from app.config.grading_policy import GradeBand, GradingPolicy, default_policy
 
+# Student IDs must match the institutional format used across IDSL, e.g.
+# IDSL001 - uppercase letters followed by exactly three digits.
+STUDENT_ID_PATTERN = re.compile(r"^[A-Z]{2,}\d{3}$")
+STUDENT_ID_FORMAT_TEXT = "IDSL001 format (uppercase letters followed by exactly three digits, e.g. IDSL001)"
+
 
 class InvalidScoreError(ValueError):
     """Raised for missing, non-numeric or out-of-range scores."""
+
+
+class InvalidStudentIdError(ValueError):
+    """Raised when a student ID does not match the required format."""
+
+
+def validate_student_id(raw) -> str:
+    """Validate and normalise a student ID against STUDENT_ID_PATTERN."""
+    sid = "" if raw is None else str(raw).strip()
+    if not STUDENT_ID_PATTERN.match(sid):
+        raise InvalidStudentIdError(
+            f"Student ID {sid!r} does not match the required {STUDENT_ID_FORMAT_TEXT}. "
+            "For example, IDSL01 is rejected - the correct format is IDSL001.")
+    return sid
 
 
 def validate_score(raw) -> float:
@@ -62,8 +82,7 @@ class StudentRecord:
     course: str = "CSE 437"
 
     def __post_init__(self):
-        if not str(self.student_id).strip():
-            raise ValueError("student_id must not be empty.")
+        self.student_id = validate_student_id(self.student_id)
         if not str(self.name).strip():
             raise ValueError("name must not be empty.")
 

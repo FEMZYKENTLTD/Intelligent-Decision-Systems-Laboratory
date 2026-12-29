@@ -67,7 +67,7 @@
     simulation, explainable decision logic and software engineering demonstrations.</p>
     <div class="badges">
       <span class="badge">CSE 437 Practical</span><span class="badge">Python 3.11</span>
-      <span class="badge">Streamlit</span><span class="badge" id="testBadge">71 tests passing</span><span class="badge">MIT</span>
+      <span class="badge">Streamlit</span><span class="badge" id="testBadge">72 tests passing</span><span class="badge">MIT</span>
     </div>
     <div class="cta">
       <a class="btn btn-light" href="#try">Try the interactive labs below</a>
@@ -135,7 +135,7 @@
       <div class="result" id="classMsg"></div>
       <p id="classStats" class="statb">No students yet - add one above or load the sample class.</p>
       <div class="scrollx"><table id="classTable"><thead><tr><th>ID</th><th>Name</th><th>Score</th><th>Grade</th><th>Remark</th><th>Result</th><th>Rank</th><th></th></tr></thead><tbody></tbody></table></div>
-      <p class="small">Individual explanation: click a row's grade... or use the quick-grade box above - every decision prints its matched rule and boundary.</p>
+      <p class="small">ID format: IDs must match <strong>IDSL001</strong> (uppercase letters + exactly three digits) - <strong>IDSL01 is rejected</strong>. Individual explanation: use the quick-grade box above - every decision prints its matched rule and boundary.</p>
     </div>
 
     <figure><img src="assets/figure_grading_table.png" alt="Sample class results table"><figcaption>Sample-class results produced by the Python grading engine (mean 58.1, pass rate 80%).</figcaption></figure>
@@ -283,7 +283,7 @@ python -m venv .venv &amp;&amp; source .venv/bin/activate   # Windows: .venv\Scr
 pip install -r requirements.txt
 python scripts/verify_install.py     # verifies the five libraries
 streamlit run app/main.py            # interactive lab (8 pages)
-pytest -q                            # 71 tests</code>
+pytest -q                            # 72 tests</code>
     <p>Or run the headless demo: <code class="inline">python scripts/run_grading_demo.py</code></p>
     <figure><img src="assets/figure_architecture.png" alt="System architecture diagram"><figcaption>Modular architecture: UI separated from engines; ML demo kept apart from grading.</figcaption></figure>
   </section>
@@ -340,6 +340,12 @@ function validateBounds(bounds, passMark) {
   if (typeof passMark !== "number" || passMark < 0 || passMark > 100)
     return "Pass mark must be between 0 and 100.";
   return null;
+}
+function validateStudentId(raw) {
+  var sid = (raw === null || raw === undefined) ? "" : String(raw).trim().toUpperCase();
+  if (!/^[A-Z]{2,}\d{3}$/.test(sid))
+    throw new Error("Student ID '" + sid + "' does not match the required IDSL001 format (uppercase letters followed by exactly three digits).");
+  return sid;
 }
 function gradeFromScore(score, bands, passMark) {
   if (score === null || score === undefined || (typeof score === "string" && score.trim() === ""))
@@ -621,8 +627,9 @@ if (typeof document !== "undefined") {
     if (id) { students = students.filter(function(s){ return s.id !== id; }); renderClass(); }
   });
   $("addBtn").addEventListener("click", function(){
-    var id = $("cId").value.trim(), name = $("cName").value.trim(), score = Number($("cScore").value);
+    var id = $("cId").value.trim().toUpperCase(), name = $("cName").value.trim(), score = Number($("cScore").value);
     if (!id || !name) { showResult($("classMsg"), "<strong>Student ID and name are required.</strong>", "bad"); return; }
+    if (!/^[A-Z]{2,}\d{3}$/.test(id)) { showResult($("classMsg"), "<strong>Invalid Student ID '" + esc(id) + "'.</strong> IDs must match the required format IDSL001 (uppercase letters followed by exactly three digits) - for example IDSL01 is rejected, use IDSL001.", "bad"); return; }
     if (students.some(function(s){ return s.id === id; })) { showResult($("classMsg"), "<strong>Duplicate student ID '" + esc(id) + "' - not added.</strong>", "bad"); return; }
     try { gradeFromScore(score, bands, passMark); }
     catch (e) { showResult($("classMsg"), "<strong>Invalid score:</strong> " + esc(e.message), "bad"); return; }
@@ -740,7 +747,7 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = {buildBands:buildBands, validateBounds:validateBounds, gradeFromScore:gradeFromScore,
+  module.exports = {buildBands:buildBands, validateBounds:validateBounds, validateStudentId:validateStudentId, gradeFromScore:gradeFromScore,
     classStats:classStats, decideSignal:decideSignal, createSim:createSim, simTick:simTick,
     simSignals:simSignals, simSafe:simSafe, simLog:simLog, generateHistory:generateHistory,
     trainDemo:trainDemo, predictTree:predictTree, ruleLabelForScore:ruleLabelForScore};

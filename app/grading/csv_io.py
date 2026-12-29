@@ -6,7 +6,15 @@ import io
 
 import pandas as pd
 
-from app.grading.engine import GradedStudent, InvalidScoreError, StudentRecord, validate_score
+from app.grading.engine import (
+    STUDENT_ID_FORMAT_TEXT,
+    GradedStudent,
+    InvalidScoreError,
+    InvalidStudentIdError,
+    StudentRecord,
+    validate_score,
+    validate_student_id,
+)
 
 REQUIRED_COLUMNS = ["student_id", "name", "score"]
 OPTIONAL_COLUMNS = ["course"]
@@ -54,6 +62,11 @@ def import_csv(text: str) -> tuple[list[StudentRecord], list[str]]:
         course = str(row.get("course", "CSE 437")).strip() or "CSE 437"
         if not sid or not name:
             errors.append(f"Line {line}: student_id and name are both required (got id={sid!r}, name={name!r}).")
+            continue
+        try:
+            sid = validate_student_id(sid)
+        except InvalidStudentIdError as exc:
+            errors.append(f"Line {line}: {exc} (required format: {STUDENT_ID_FORMAT_TEXT}).")
             continue
         if sid in seen:
             errors.append(f"Line {line}: duplicate student_id '{sid}' - first occurrence kept, this row skipped.")

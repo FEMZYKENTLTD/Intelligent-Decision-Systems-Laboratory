@@ -12,7 +12,7 @@ loaded, and a checklist mapping each lecturer requirement to its page.
   C 50-59, D 45-49, E 40-44, F 0-39 (proposed scale).
 - **Quick grade**: type any value (e.g. `72`, `-5`, `abc`) for an explained
   decision or a clear invalid-input error.
-- **Class manager**: add students (duplicate IDs rejected), load the 15-student
+- **Class manager**: add students (IDs must match the IDSL001 format - uppercase letters plus exactly three digits, so IDSL01 is rejected; duplicate IDs also rejected), load the 15-student
   sample class, clear, or import CSV with headers `student_id,name,score[,course]`
   (row errors are listed; first duplicate wins).
 - Search/filter the table; view statistics; pick a student for a result card;
