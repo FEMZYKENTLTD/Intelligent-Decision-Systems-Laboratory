@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intelligent-decision-systems-laboratory"
+version = "1.0.0"
+description = "An interactive Python laboratory for explainable Rule-Based AI, intelligent academic grading and interactive traffic-light decision simulation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "IDSL Project Team" }]
+keywords = ["rule-based-ai", "expert-systems", "grading-system", "traffic-simulation", "streamlit", "CSE437"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "python-docx>=1.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
