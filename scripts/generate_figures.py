@@ -40,7 +40,7 @@ fig, ax = plt.subplots(figsize=(8, 2.6))
 colors = {"A": "#1E8449", "B": "#2E86AB", "C": "#7FB3D5", "D": "#F2C14E", "E": "#E67E22", "F": "#C0392B"}
 for b in default_policy().bands:
     ax.barh(0, b.max_score - b.min_score + 1, left=b.min_score, color=colors[b.grade], edgecolor="white")
-    ax.text((b.min_score + b.max_score) / 2, 0, f"{b.grade}\n{b.min_score:g}–{b.max_score:g}", ha="center", va="center", color="white", fontsize=9, weight="bold")
+    ax.text((b.min_score + b.max_score) / 2, 0, f"{b.grade}\n{b.min_score:g}-{b.max_score:g}", ha="center", va="center", color="white", fontsize=9, weight="bold")
 ax.set_xlim(0, 100); ax.set_ylim(-0.7, 0.7); ax.set_yticks([]); ax.set_xlabel("Score")
 ax.set_title("IDSL Default Grading Scale (proposed, editable policy)")
 fig.tight_layout(); fig.savefig(OUT / "figure_grading_scale.png", dpi=200); plt.close(fig)
@@ -61,7 +61,7 @@ for ax, snap in zip(axes, snapshots):
         col = {"RED": "#FF3B30", "YELLOW": "#FFCC00", "GREEN": "#28D17C"}[lamp] if on else "#3A3A44"
         ax.add_patch(patches.Circle((0.5, 0.75 - 0.25 * i), 0.11, facecolor=col, edgecolor="#222"))
     ax.set_xlim(0.25, 0.75); ax.set_ylim(0.05, 0.95); ax.set_aspect("equal")
-fig.suptitle("IDSL Traffic Simulator — North–South lamps (EW is always RED while NS moves)")
+fig.suptitle("IDSL Traffic Simulator - North-South lamps (EW is always RED while NS moves)")
 fig.tight_layout(); fig.savefig(OUT / "figure_traffic_panel.png", dpi=200); plt.close(fig)
 
 # 5 FSM diagram
@@ -78,7 +78,7 @@ ax.text(4.8, 1.25, "EW phase repeats symmetrically (EW GREEN → YELLOW → ALL-
 for txt, y in [("EMERGENCY / FAULT from any state → held all-red / flashing amber (safe state)", 0.7),
                ("Pedestrian request → served during ALL-RED clearance", 0.25)]:
     ax.text(5, y, txt, ha="center", fontsize=8.5, style="italic")
-ax.set_title("Traffic Finite-State Machine — safe transitions only; NS and EW never move together", fontsize=10)
+ax.set_title("Traffic Finite-State Machine - safe transitions only; NS and EW never move together", fontsize=10)
 fig.tight_layout(); fig.savefig(OUT / "figure_traffic_fsm.png", dpi=200); plt.close(fig)
 
 # 6 results table panel
@@ -93,12 +93,12 @@ for (r, c), cell in tbl.get_celld().items():
         cell.set_facecolor("#14608C"); cell.set_text_props(color="white", weight="bold")
     elif c == 3:
         cell.set_facecolor({"A": "#D5F5E3", "B": "#D6EAF8", "C": "#EBF5FB", "D": "#FEF9E7", "E": "#FDEBD0", "F": "#FADBD8"}.get(rows[r-1][3], "white"))
-ax.set_title(f"IDSL Sample Class Results — mean {summary.mean:.1f}, pass rate {summary.pass_rate:.0f}%", fontsize=11, pad=12)
+ax.set_title(f"IDSL Sample Class Results - mean {summary.mean:.1f}, pass rate {summary.pass_rate:.0f}%", fontsize=11, pad=12)
 fig.tight_layout(); fig.savefig(OUT / "figure_grading_table.png", dpi=200); plt.close(fig)
 
 # 7 architecture diagram
 fig, ax = plt.subplots(figsize=(9, 4.2)); ax.axis("off"); ax.set_xlim(0, 10); ax.set_ylim(0, 5)
-layers = [("Streamlit UI  (app/main.py — 8 pages)", "#14608C", 4.2),
+layers = [("Streamlit UI  (app/main.py - 8 pages)", "#14608C", 4.2),
           ("Grading engine · CSV IO · Analytics", "#2E86AB", 3.2),
           ("Traffic FSM simulator · Decision rules", "#1E8449", 2.2),
           ("Policy config · ML demo (separated) · Charts · Education content", "#7D3C98", 1.2),
@@ -106,7 +106,7 @@ layers = [("Streamlit UI  (app/main.py — 8 pages)", "#14608C", 4.2),
 for label, col, y in layers:
     ax.add_patch(patches.FancyBboxPatch((1.2, y), 7.6, 0.75, boxstyle="round,pad=0.05", facecolor=col, edgecolor="white"))
     ax.text(5, y + 0.37, label, ha="center", va="center", color="white", fontsize=10, weight="bold")
-ax.set_title("IDSL System Architecture — modular, testable, no logic in the UI layer", fontsize=11)
+ax.set_title("IDSL System Architecture - modular, testable, no logic in the UI layer", fontsize=11)
 fig.tight_layout(); fig.savefig(OUT / "figure_architecture.png", dpi=200); plt.close(fig)
 
 print("Figures written to", OUT)

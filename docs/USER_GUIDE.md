@@ -1,4 +1,4 @@
-# User Guide — IDSL
+# User Guide - IDSL
 
 Run: `streamlit run app/main.py`, then use the sidebar.
 
@@ -7,9 +7,9 @@ Overview metrics (students, average, pass rate, top score) once a class is
 loaded, and a checklist mapping each lecturer requirement to its page.
 
 ## 🎓 Grading System
-- **Grading policy**: edit lower bounds/pass mark and *Apply* — invalid policies
-  (gaps/overlaps) are rejected with an explanation. Default: A 70–100, B 60–69,
-  C 50–59, D 45–49, E 40–44, F 0–39 (proposed scale).
+- **Grading policy**: edit lower bounds/pass mark and *Apply* - invalid policies
+  (gaps/overlaps) are rejected with an explanation. Default: A 70-100, B 60-69,
+  C 50-59, D 45-49, E 40-44, F 0-39 (proposed scale).
 - **Quick grade**: type any value (e.g. `72`, `-5`, `abc`) for an explained
   decision or a clear invalid-input error.
 - **Class manager**: add students (duplicate IDs rejected), load the 15-student
@@ -32,7 +32,7 @@ Grade distribution and score histogram for the loaded class, with statistics.
 ## 🤖 Rule-Based vs ML (+ 🧪 ML Demo)
 Definitions, comparison table, worked examples, and the three limitations of
 rule-based systems. The ML Demo page trains a decision tree on synthetic
-historical data and reports its agreement with the rules — it never assigns
+historical data and reports its agreement with the rules - it never assigns
 real grades.
 
 ## ⚙️ Setup & Libraries / 📚 Docs & About

@@ -1,4 +1,4 @@
-"""Two-direction traffic signal simulator — a safe finite-state machine.
+"""Two-direction traffic signal simulator - a safe finite-state machine.
 
 Directions: North-South (NS) and East-West (EW).  Safety invariant:
 **NS and EW are never simultaneously permitted to move.**
@@ -16,7 +16,7 @@ import time
 from dataclasses import dataclass, field
 from enum import Enum
 
-DISCLAIMER = ("EDUCATIONAL SIMULATION ONLY — this is not certified road "
+DISCLAIMER = ("EDUCATIONAL SIMULATION ONLY - this is not certified road "
               "infrastructure control software and must never control real signals.")
 
 
@@ -116,7 +116,7 @@ class TrafficSimulator:
     @property
     def next_state_label(self) -> str:
         if self.fault_active:
-            return "FLASHING (fault — operator action required)"
+            return "FLASHING (fault - operator action required)"
         if self.emergency_active:
             return "EMERGENCY HOLD (all red)"
         if self._state == SignalState.GREEN:
@@ -179,7 +179,7 @@ class TrafficSimulator:
             self._log(f"{self.active_direction} GREEN -> YELLOW ({self.config.yellow_seconds}s).", "info")
             # A pedestrian request is served by extending into clearance walk:
             if self.pedestrian_requested:
-                self._log("Pedestrian request pending — will be served during the coming all-red clearance.", "pedestrian")
+                self._log("Pedestrian request pending - will be served during the coming all-red clearance.", "pedestrian")
         elif prev == SignalState.YELLOW:
             self._state = SignalState.ALL_RED
             self._log(f"{self.active_direction} YELLOW -> ALL-RED clearance ({self.config.clearance_seconds}s). "

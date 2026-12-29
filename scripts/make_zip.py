@@ -1,4 +1,4 @@
-"""Build IDSL.zip — complete project under one root folder, caches excluded."""
+"""Build IDSL.zip - complete project under one root folder, caches excluded."""
 import sys
 import zipfile
 from pathlib import Path

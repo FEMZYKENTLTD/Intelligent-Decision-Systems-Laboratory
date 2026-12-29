@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IDSL — Intelligent Decision Systems Laboratory (CSE 437)</title>
+<title>IDSL - Intelligent Decision Systems Laboratory (CSE 437)</title>
 <meta name="description" content="An interactive Python laboratory for explainable Rule-Based AI, intelligent academic grading and interactive traffic-light decision simulation.">
 <style>
   :root{--navy:#0B2C4A;--blue:#14608C;--sky:#2E86AB;--ink:#16222E;--muted:#5A6B7B;--bg:#F4F8FB;--card:#fff;--green:#1E9E57;--amber:#E8A100;--red:#D93A2B}
@@ -42,7 +42,7 @@
   <div class="wrap">
     <h1>🧪 Intelligent Decision Systems Laboratory (IDSL)</h1>
     <p>An interactive Python laboratory for developing, simulating and analysing rule-based
-    intelligent decision systems — featuring academic grading automation, traffic-light control
+    intelligent decision systems - featuring academic grading automation, traffic-light control
     simulation, explainable decision logic and software engineering demonstrations.</p>
     <div class="badges">
       <span class="badge">CSE 437 Practical</span><span class="badge">Python 3.11</span>
@@ -62,14 +62,14 @@
 
 <main class="wrap">
   <section id="grading">
-    <h2>🎓 Module One — Intelligent Academic Grading System</h2>
-    <p>A configurable, explainable rule-based grading engine. Change the boundaries in the app —
-    no code edits — and every decision shows its score, the rule evaluated, the boundary, the
+    <h2>🎓 Module One - Intelligent Academic Grading System</h2>
+    <p>A configurable, explainable rule-based grading engine. Change the boundaries in the app -
+    no code edits - and every decision shows its score, the rule evaluated, the boundary, the
     grade, the remark and <em>why</em> the rule matched. Includes validation, rankings, class
     statistics (mean, median, standard deviation, pass rate), search/filter and CSV import/export.</p>
     <div class="grid">
-      <div class="card"><h3>Default scale (proposed, editable)</h3><p>A 70–100 Excellent · B 60–69 Very Good · C 50–59 Good · D 45–49 Fair · E 40–44 Pass · F 0–39 Fail. Pass mark 40.</p></div>
-      <div class="card"><h3>Explainability</h3><p>“Score 72 lies within the A band (70–100), so the rule ‘70 ≤ score ≤ 100 → A’ matches…” — every grade is auditable.</p></div>
+      <div class="card"><h3>Default scale (proposed, editable)</h3><p>A 70-100 Excellent · B 60-69 Very Good · C 50-59 Good · D 45-49 Fair · E 40-44 Pass · F 0-39 Fail. Pass mark 40.</p></div>
+      <div class="card"><h3>Explainability</h3><p>“Score 72 lies within the A band (70-100), so the rule ‘70 ≤ score ≤ 100 → A’ matches…” - every grade is auditable.</p></div>
       <div class="card"><h3>Data</h3><p>Import CSV (<code style="display:inline;background:none;color:inherit;padding:0">student_id,name,score</code>) with per-row errors and duplicate detection; export the full class report.</p></div>
     </div>
     <figure><img src="assets/figure_grading_table.png" alt="Sample class results table"><figcaption>Sample-class results produced by the grading engine (mean 58.1, pass rate 80%).</figcaption></figure>
@@ -80,37 +80,37 @@
   </section>
 
   <section id="traffic">
-    <h2>🚦 Module Two — Traffic-Light Decision System</h2>
-    <p>The lecturer’s simple rules — <strong>Red → STOP</strong>, <strong>Yellow → PREPARE TO STOP</strong>,
-    <strong>Green → GO</strong>, anything else reported as invalid — extended into a safe two-direction
+    <h2>🚦 Module Two - Traffic-Light Decision System</h2>
+    <p>The lecturer’s simple rules - <strong>Red → STOP</strong>, <strong>Yellow → PREPARE TO STOP</strong>,
+    <strong>Green → GO</strong>, anything else reported as invalid - extended into a safe two-direction
     finite-state machine with all-red clearance, countdowns, pedestrian requests, emergency hold
-    and fault (flashing-amber) safe states. North–South and East–West can never move together.</p>
+    and fault (flashing-amber) safe states. North-South and East-West can never move together.</p>
     <div class="card" style="max-width:420px;margin:0 auto">
       <h3 style="text-align:center">Try the simple decision rules</h3>
       <div class="lampbox"><div class="lamp r" id="l-r"></div><div class="lamp a" id="l-a"></div><div class="lamp g on" id="l-g"></div></div>
       <p class="action" id="action">GO</p>
       <p style="text-align:center"><button id="cycleBtn" class="btn btn-primary" style="border:1.5px solid var(--blue);cursor:pointer">Cycle signal ▸</button></p>
     </div>
-    <figure><img src="assets/figure_traffic_panel.png" alt="Traffic simulator lamp states"><figcaption>Simulator phase change: while North–South moves, East–West stays RED.</figcaption></figure>
+    <figure><img src="assets/figure_traffic_panel.png" alt="Traffic simulator lamp states"><figcaption>Simulator phase change: while North-South moves, East-West stays RED.</figcaption></figure>
     <figure><img src="assets/figure_traffic_fsm.png" alt="Traffic finite-state machine diagram"><figcaption>Finite-state machine: GREEN → YELLOW → ALL-RED clearance → other direction.</figcaption></figure>
-    <p class="warn">⚠️ Educational simulation only — not certified road infrastructure control software.</p>
+    <p class="warn">⚠️ Educational simulation only - not certified road infrastructure control software.</p>
   </section>
 
   <section id="ml">
     <h2>🤖 Rule-Based AI versus Machine Learning</h2>
-    <p><strong>Rule-Based AI</strong> encodes human knowledge as explicit IF–THEN rules (like the grading
+    <p><strong>Rule-Based AI</strong> encodes human knowledge as explicit IF-THEN rules (like the grading
     engine). <strong>Machine Learning</strong> fits a model to data (like IDSL’s clearly separated
     scikit-learn demo, which never assigns real grades). IDSL compares them across definition,
-    knowledge representation, learning, interpretability, flexibility and maintenance — and explains
+    knowledge representation, learning, interpretability, flexibility and maintenance - and explains
     the three limitations of rule-based systems: <strong>(1)</strong> limited flexibility,
     <strong>(2)</strong> difficult maintenance as rules grow, <strong>(3)</strong> no automatic learning.</p>
   </section>
 
   <section id="setup">
-    <h2>⚙️ Setup — IDE &amp; Five Python Libraries</h2>
+    <h2>⚙️ Setup - IDE &amp; Five Python Libraries</h2>
     <div class="grid">
       <div class="card"><h3>Recommended IDE: Visual Studio Code</h3><p>Free, with Python/Pylance extensions, debugger, integrated terminal &amp; Git. Download: <a href="https://code.visualstudio.com/download">code.visualstudio.com/download</a></p></div>
-      <div class="card"><h3>Five libraries (verified)</h3><p><strong>NumPy</strong> — class statistics · <strong>Pandas</strong> — CSV &amp; tables · <strong>Matplotlib</strong> — figures · <strong>Scikit-learn</strong> — ML demo · <strong>Seaborn</strong> — statistical charts</p></div>
+      <div class="card"><h3>Five libraries (verified)</h3><p><strong>NumPy</strong> - class statistics · <strong>Pandas</strong> - CSV &amp; tables · <strong>Matplotlib</strong> - figures · <strong>Scikit-learn</strong> - ML demo · <strong>Seaborn</strong> - statistical charts</p></div>
     </div>
   </section>
 
@@ -129,10 +129,10 @@ pytest -q                            # 65 tests</code>
   </section>
 
   <section id="requirements">
-    <h2>✅ Lecturer’s Requirements — Compliance</h2>
+    <h2>✅ Lecturer’s Requirements - Compliance</h2>
     <table>
       <tr><th>Requirement</th><th>Where</th><th>Status</th></tr>
-      <tr><td>1. Recommend one IDE</td><td>VS Code — Setup section above</td><td class="ok">✔ Done</td></tr>
+      <tr><td>1. Recommend one IDE</td><td>VS Code - Setup section above</td><td class="ok">✔ Done</td></tr>
       <tr><td>2. Install a Python IDE</td><td>Step-by-step in docs/INSTALLATION.md</td><td class="ok">✔ Done</td></tr>
       <tr><td>3. Install five Python libraries</td><td>requirements.txt + verify_install.py</td><td class="ok">✔ Done</td></tr>
       <tr><td>4. Grading system program</td><td>Grading module + app page</td><td class="ok">✔ Done</td></tr>
@@ -147,8 +147,9 @@ pytest -q                            # 65 tests</code>
 </main>
 
 <footer><div class="wrap">
-  <p><strong>IDSL — Intelligent Decision Systems Laboratory</strong> · CSE 437 Practical Project · MIT License</p>
-  <p>Static showcase site published with GitHub Pages. The interactive Streamlit application runs locally (see “Run the Interactive App”). Educational software only — the traffic simulator is not certified road control software.</p>
+  <p><strong>IDSL - Intelligent Decision Systems Laboratory</strong> · CSE 437 Practical Project · MIT License</p>
+  <p>Submitted by KERIPE OLUFEMI BENUA (230591272) - Lagos State University, Ojo - CSE 437 - December 21st, 2026</p>
+  <p>Static showcase site published with GitHub Pages. The interactive Streamlit application runs locally (see “Run the Interactive App”). Educational software only - the traffic simulator is not certified road control software.</p>
 </div></footer>
 
 <script>

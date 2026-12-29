@@ -1,4 +1,4 @@
-"""IDSL — Intelligent Decision Systems Laboratory (Streamlit application).
+"""IDSL - Intelligent Decision Systems Laboratory (Streamlit application).
 
 Pages: Home | Grading System | Traffic Simulator | Analytics |
 Rule-Based vs ML | ML Demo (separate) | Setup & Libraries | Docs & About.
@@ -27,7 +27,7 @@ from app.grading.sample_data import SAMPLE_STUDENTS
 from app.traffic.decision import decide
 from app.traffic.simulator import DISCLAIMER, Mode, PhaseConfig, TrafficSimulator
 
-st.set_page_config(page_title="IDSL — Intelligent Decision Systems Laboratory",
+st.set_page_config(page_title="IDSL - Intelligent Decision Systems Laboratory",
                    page_icon="🧪", layout="wide", initial_sidebar_state="expanded")
 
 st.markdown("""
@@ -72,7 +72,7 @@ def lamp_html(state_value: str):
 def page_home():
     st.markdown('<div class="ticket"><h1>🧪 Intelligent Decision Systems Laboratory (IDSL)</h1>'
                 '<p>An interactive Python laboratory for explainable Rule-Based AI, intelligent '
-                'academic grading and interactive traffic-light decision simulation — CSE 437.</p></div>',
+                'academic grading and interactive traffic-light decision simulation - CSE 437.</p></div>',
                 unsafe_allow_html=True)
     st.write("")
     c1, c2, c3, c4 = st.columns(4)
@@ -84,7 +84,7 @@ def page_home():
         c3.metric("Pass rate", f"{s.pass_rate:.0f}%")
         c4.metric("Top score", f"{s.maximum:g}")
     else:
-        c2.metric("Class average", "—"); c3.metric("Pass rate", "—"); c4.metric("Top score", "—")
+        c2.metric("Class average", "-"); c3.metric("Pass rate", "-"); c4.metric("Top score", "-")
     st.markdown("### What this laboratory demonstrates")
     a, b, c = st.columns(3)
     with a:
@@ -92,18 +92,18 @@ def page_home():
     with b:
         st.success("**🚦 Traffic Simulator**\n\nA safe finite-state machine: NS/EW phases, all-red clearance, pedestrian requests, emergency & fault holds.")
     with c:
-        st.warning("**🤖 Rule-Based vs ML**\n\nWhy hand-written rules and learned models differ — plus a clearly separated scikit-learn demo.")
-    st.markdown("### Lecturer's requirements — where to find them")
+        st.warning("**🤖 Rule-Based vs ML**\n\nWhy hand-written rules and learned models differ - plus a clearly separated scikit-learn demo.")
+    st.markdown("### Lecturer's requirements - where to find them")
     st.table(pd.DataFrame([
         ["1. Recommend one IDE", "Setup & Libraries page (VS Code)", "✔"],
-        ["2. Install a Python IDE", "Setup & Libraries — step-by-step", "✔"],
+        ["2. Install a Python IDE", "Setup & Libraries - step-by-step", "✔"],
         ["3. Install five Python libraries", "Setup & Libraries + requirements.txt", "✔"],
         ["4. Grading system program", "Grading System page", "✔"],
         ["5. Traffic-light decision system", "Traffic Simulator page", "✔"],
         ["6. Rule-Based AI vs Machine Learning", "Rule-Based vs ML page", "✔"],
         ["7. Three limitations of Rule-Based AI", "Rule-Based vs ML page", "✔"],
     ], columns=["Requirement", "Location in IDSL", "Done"]))
-    st.caption("Default grading boundaries (A 70–100 … F 0–39) are a proposed scale, editable on the Grading page — not lecturer-confirmed boundaries.")
+    st.caption("Default grading boundaries (A 70-100 … F 0-39) are a proposed scale, editable on the Grading page - not lecturer-confirmed boundaries.")
     st.caption(DISCLAIMER)
 
 
@@ -111,8 +111,8 @@ def page_grading():
     st.header("🎓 Intelligent Academic Grading System")
     pol: GradingPolicy = st.session_state.policy
 
-    with st.expander("⚙️ Grading policy (editable — no code changes needed)", expanded=False):
-        st.write("Edit the lower bound of each grade. Bands must still cover 0–100 with no gaps or overlaps; the engine validates before applying.")
+    with st.expander("⚙️ Grading policy (editable - no code changes needed)", expanded=False):
+        st.write("Edit the lower bound of each grade. Bands must still cover 0-100 with no gaps or overlaps; the engine validates before applying.")
         rows = [{"grade": b.grade, "lower_bound": int(b.min_score), "remark": b.remark}
                 for b in sorted(pol.bands, key=lambda x: x.min_score, reverse=True)]
         edited = st.data_editor(pd.DataFrame(rows), num_rows="fixed", key="policy_editor")
@@ -121,7 +121,7 @@ def page_grading():
             bounds = [(r.grade, float(r.lower_bound), r.remark) for r in edited.itertuples()]
             try:
                 st.session_state.policy = GradingPolicy.from_bounds(bounds, pass_grade_min=float(pass_mark))
-                st.success("Policy applied and validated (0–100 fully covered, no gaps/overlaps).")
+                st.success("Policy applied and validated (0-100 fully covered, no gaps/overlaps).")
                 st.rerun()
             except GradingPolicyError as exc:
                 st.error(f"Policy rejected: {exc}")
@@ -133,7 +133,7 @@ def page_grading():
     if col2.button("Grade this score"):
         try:
             r = engine().grade(raw)
-            st.success(f"**Grade {r.grade} — {r.remark}** · score {r.score:g} · {'PASS' if r.passed else 'FAIL'}")
+            st.success(f"**Grade {r.grade} - {r.remark}** · score {r.score:g} · {'PASS' if r.passed else 'FAIL'}")
             st.write(f"**Rule evaluated:** `{r.rule_evaluated}`")
             st.write(f"**Boundary:** {r.boundary_text}")
             st.write(f"**Why:** {r.explanation}")
@@ -147,10 +147,10 @@ def page_grading():
         with st.form("add_student"):
             sid = st.text_input("Student ID", "IDSL016")
             name = st.text_input("Student name", "New Student")
-            score = st.number_input("Score (0–100)", 0.0, 100.0, 50.0)
+            score = st.number_input("Score (0-100)", 0.0, 100.0, 50.0)
             if st.form_submit_button("Add student"):
                 if any(s.student_id == sid for s in st.session_state.students):
-                    st.error(f"Duplicate student_id '{sid}' — not added.")
+                    st.error(f"Duplicate student_id '{sid}' - not added.")
                 elif not sid.strip() or not name.strip():
                     st.error("Student ID and name are required.")
                 else:
@@ -178,7 +178,7 @@ def page_grading():
 
     graded = graded_class()
     if not graded:
-        st.info("No students yet — add one above, load the sample class, or import a CSV.")
+        st.info("No students yet - add one above, load the sample class, or import a CSV.")
         return
     frame = pd.DataFrame([{"ID": g.student_id, "Name": g.name, "Score": g.score, "Grade": g.grade,
                            "Remark": g.remark, "Result": "Pass" if g.passed else "Fail", "Rank": g.rank}
@@ -204,8 +204,8 @@ def page_grading():
                        file_name="idsl_class_report.csv", mime="text/csv")
 
     st.subheader("Individual result card")
-    pick = st.selectbox("Choose a student", [f"{g.student_id} — {g.name}" for g in graded])
-    chosen = next(g for g in graded if f"{g.student_id} — {g.name}" == pick)
+    pick = st.selectbox("Choose a student", [f"{g.student_id} - {g.name}" for g in graded])
+    chosen = next(g for g in graded if f"{g.student_id} - {g.name}" == pick)
     st.success(f"**{chosen.name} ({chosen.student_id})** · Score {chosen.score:g} · "
                f"Grade **{chosen.grade}** ({chosen.remark}) · Rank #{chosen.rank} · "
                f"{'PASS' if chosen.passed else 'FAIL'}")
@@ -220,7 +220,7 @@ def page_traffic():
 
     st.subheader("1 · The simple decision rules (lecturer requirement)")
     d = decide(st.selectbox("Try a signal input", ["red", "yellow", "green", "amber", "purple", ""]))
-    (st.success if d["valid"] else st.error)(f"**{d['action']}** — {d['explanation']}")
+    (st.success if d["valid"] else st.error)(f"**{d['action']}** - {d['explanation']}")
 
     st.subheader("2 · Two-direction simulation (finite-state machine)")
     cfg_c1, cfg_c2, cfg_c3 = st.columns(3)
@@ -235,11 +235,11 @@ def page_traffic():
 
     left, right = st.columns(2)
     with left:
-        st.markdown("#### North–South")
+        st.markdown("#### North-South")
         st.markdown(lamp_html(snap["ns_lamp"]), unsafe_allow_html=True)
         st.markdown(f'<p style="text-align:center"><b>{snap["ns_action"]}</b></p>', unsafe_allow_html=True)
     with right:
-        st.markdown("#### East–West")
+        st.markdown("#### East-West")
         st.markdown(lamp_html(snap["ew_lamp"]), unsafe_allow_html=True)
         st.markdown(f'<p style="text-align:center"><b>{snap["ew_action"]}</b></p>', unsafe_allow_html=True)
 
@@ -247,7 +247,7 @@ def page_traffic():
         ["Current state", snap["state"]], ["Active direction", snap["active_direction"]],
         ["Mode", snap["mode"] + (" (paused)" if snap["paused"] else "")],
         ["Countdown", f"{snap['countdown']}s"], ["Next state", snap["next_state"]],
-        ["Pedestrian request", "REQUESTED — pending" if snap["pedestrian_requested"] else "None"],
+        ["Pedestrian request", "REQUESTED - pending" if snap["pedestrian_requested"] else "None"],
         ["Pedestrians served", snap["pedestrian_served"]], ["Completed cycles", snap["cycles"]],
         ["Emergency hold", "ACTIVE" if snap["emergency"] else "off"],
         ["Fault (flashing amber)", "ACTIVE" if snap["fault"] else "off"],
@@ -283,7 +283,7 @@ def page_traffic():
         sim.set_mode(mode_now); st.rerun()
     if st.button("↪️ Manual advance (next safe state)"):
         ok = sim.manual_advance()
-        (st.success if ok else st.warning)("Advanced." if ok else "Blocked or wrong mode — see history."); st.rerun()
+        (st.success if ok else st.warning)("Advanced." if ok else "Blocked or wrong mode - see history."); st.rerun()
 
     auto = st.checkbox("Auto-run simulation (advances 1 second per refresh)", value=st.session_state.auto_run)
     st.session_state.auto_run = auto
@@ -303,7 +303,7 @@ def page_analytics():
         s = summarise(graded, [b.grade for b in pol.bands])
         st.plotly_chart(grade_distribution_fig(s.grade_distribution), use_container_width=True)
         st.plotly_chart(score_histogram_fig([g.score for g in graded], pol.pass_grade_min), use_container_width=True)
-        st.write("**Statistics** — "
+        st.write("**Statistics** - "
                  f"mean {s.mean:.1f}, median {s.median:g}, stdev {s.std_dev:.1f}, "
                  f"min {s.minimum:g}, max {s.maximum:g}, pass rate {s.pass_rate:.1f}%")
     else:
@@ -324,7 +324,7 @@ def page_vs_ml():
     with c1:
         st.success("**Rule-based:** the IDSL grader assigns A when 70 ≤ score ≤ 100. The rule is written by a human, fires transparently, and can be inspected word-for-word on the Grading page.")
     with c2:
-        st.info("**Machine learning:** the ML Demo page trains a decision tree on historical records. Nobody wrote 'IF attendance > X THEN …' — the tree's splits were learned from data.")
+        st.info("**Machine learning:** the ML Demo page trains a decision tree on historical records. Nobody wrote 'IF attendance > X THEN …' - the tree's splits were learned from data.")
     st.markdown("### Three limitations of Rule-Based Intelligent Systems")
     for lim in LIMITATIONS:
         with st.expander(lim["title"], expanded=True):
@@ -335,7 +335,7 @@ def page_vs_ml():
 
 def page_ml_demo():
     st.header("🧪 Machine Learning Demo (separate from the grading engine)")
-    st.warning("This page is a teaching comparison only. The learned model **never** assigns real grades in IDSL — all actual grading is rule-based and explainable on the Grading page.")
+    st.warning("This page is a teaching comparison only. The learned model **never** assigns real grades in IDSL - all actual grading is rule-based and explainable on the Grading page.")
     from app.ml_demo.demo import run_demo
     n = st.slider("Synthetic historical records", 100, 1000, 300, 50)
     if st.button("Train demo model"):
@@ -356,7 +356,7 @@ def page_ml_demo():
 def page_setup():
     st.header("⚙️ Setup: Recommended IDE & Five Python Libraries")
     st.markdown("""
-### Recommended IDE — Visual Studio Code (VS Code)
+### Recommended IDE - Visual Studio Code (VS Code)
 Download: https://code.visualstudio.com/download
 
 **Why VS Code:** free and open-source; first-class Python support via the Microsoft Python
@@ -368,7 +368,7 @@ extensible; runs identically on Windows, macOS and Linux; ubiquitous in industry
 2. Install **VS Code** from the link above.
 3. In VS Code open the Extensions view (`Ctrl+Shift+X`), install **Python** (Microsoft) and **Pylance**.
 4. Open this project folder, create a virtual environment: `python -m venv .venv`
-5. Activate it — Windows: `.venv\\Scripts\\activate` · macOS/Linux: `source .venv/bin/activate`
+5. Activate it - Windows: `.venv\\Scripts\\activate` · macOS/Linux: `source .venv/bin/activate`
 6. Select the interpreter: `Ctrl+Shift+P` → *Python: Select Interpreter* → `.venv`.
 7. Install dependencies: `pip install -r requirements.txt`
 8. Verify: `python scripts/verify_install.py` and run the app: `streamlit run app/main.py`
@@ -376,11 +376,11 @@ extensible; runs identically on Windows, macOS and Linux; ubiquitous in industry
     st.markdown("### The five lecturer-required libraries (verified live below)")
     st.code("pip install numpy pandas matplotlib scikit-learn seaborn", language="bash")
     libs = [
-        ("NumPy", "numpy", "Fast n-dimensional arrays and numerical maths — IDSL uses it for class statistics (mean/median/stdev)."),
-        ("Pandas", "pandas", "Tabular dataframes — CSV import/export and result tables in the grading module."),
-        ("Matplotlib", "matplotlib", "Core plotting library — publication figures in the DOCX report."),
-        ("Scikit-learn", "sklearn", "Machine-learning toolkit — the DecisionTree in the separate ML demo."),
-        ("Seaborn", "seaborn", "Statistical visualisation on Matplotlib — report histograms."),
+        ("NumPy", "numpy", "Fast n-dimensional arrays and numerical maths - IDSL uses it for class statistics (mean/median/stdev)."),
+        ("Pandas", "pandas", "Tabular dataframes - CSV import/export and result tables in the grading module."),
+        ("Matplotlib", "matplotlib", "Core plotting library - publication figures in the DOCX report."),
+        ("Scikit-learn", "sklearn", "Machine-learning toolkit - the DecisionTree in the separate ML demo."),
+        ("Seaborn", "seaborn", "Statistical visualisation on Matplotlib - report histograms."),
     ]
     rows = []
     for label, mod, purpose in libs:
@@ -396,7 +396,7 @@ extensible; runs identically on Windows, macOS and Linux; ubiquitous in industry
 def page_about():
     st.header("📚 Documentation & About")
     st.markdown("""
-**Project:** Intelligent Decision Systems Laboratory (IDSL) — CSE 437 practical.
+**Project:** Intelligent Decision Systems Laboratory (IDSL) - CSE 437 practical.
 **Aim:** demonstrate explainable rule-based decision systems through (1) an academic grading
 engine and (2) a safe-by-construction traffic-light finite-state machine, then contrast
 rules with machine learning.
@@ -409,7 +409,7 @@ streamlit run app/main.py
 pytest -q
 ```
 
-**Repository layout** — `app/config` (grading policy) · `app/grading` (engine, analytics, CSV)
+**Repository layout** - `app/config` (grading policy) · `app/grading` (engine, analytics, CSV)
 · `app/traffic` (decision rules + FSM simulator) · `app/ml_demo` (separated sklearn demo) ·
 `app/analytics` (charts) · `app/education` (comparison content) · `tests/` · `docs/` (guides +
 `IDSL_Practical_Report.docx`) · `assets/screenshots`.

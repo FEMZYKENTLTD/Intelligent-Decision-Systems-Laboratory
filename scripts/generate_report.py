@@ -1,8 +1,7 @@
 """Generate docs/IDSL_Practical_Report.docx (Times New Roman 12, double-spaced).
 
 Run after scripts/generate_figures.py. Test/verification outputs are captured
-live from pytest and scripts/verify_install.py — nothing is fabricated.
-[Edit the bracketed personal fields on the cover page before submission.]
+live from pytest and scripts/verify_install.py - nothing is fabricated.
 """
 import subprocess
 import sys
@@ -81,7 +80,7 @@ def add_table(doc, headers, rows, caption=None):
 
 def add_figure(doc, path, caption, width=5.8):
     if not Path(path).exists():
-        para(doc, f"[Figure missing: {Path(path).name} — run scripts/generate_figures.py]", italic=True)
+        para(doc, f"[Figure missing: {Path(path).name} - run scripts/generate_figures.py]", italic=True)
         return
     p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
@@ -132,37 +131,34 @@ def build():
     para(doc, "INTELLIGENT DECISION SYSTEMS LABORATORY (IDSL)", bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=12)
     para(doc, "An Interactive Python Laboratory for Explainable Rule-Based AI,", align=WD_ALIGN_PARAGRAPH.CENTER, space_after=0)
     para(doc, "Intelligent Academic Grading and Traffic-Light Decision Simulation", align=WD_ALIGN_PARAGRAPH.CENTER, space_after=24)
-    para(doc, "CSE 437 — PRACTICAL ASSIGNMENT REPORT", bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=36)
+    para(doc, "CSE 437 - PRACTICAL ASSIGNMENT REPORT", bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=36)
     for label, val in [
-        ("Student Name:", "[Enter student full name]"),
-        ("Matriculation Number:", "[Enter matriculation number]"),
+        ("Institution:", "LAGOS STATE UNIVERSITY, OJO"),
+        ("Student Name:", "KERIPE OLUFEMI BENUA"),
+        ("Matriculation Number:", "230591272"),
         ("Course:", "CSE 437"),
-        ("Lecturer:", "[Enter lecturer name]"),
-        ("Institution:", "[Enter institution name]"),
-        ("Date:", "[Enter submission date]"),
+        ("Date:", "DECEMBER 21ST, 2026"),
     ]:
         p = para(doc, "", align=WD_ALIGN_PARAGRAPH.CENTER, space_after=2)
         set_run(p.add_run(f"{label}  "), bold=True)
         set_run(p.add_run(val))
-    para(doc, "", space_after=24)
-    para(doc, "Note to the marker: fields in [brackets] on this page are intentionally left editable for the submitting student.", italic=True, align=WD_ALIGN_PARAGRAPH.CENTER)
     doc.add_page_break()
 
     # ---------- 5 INTRODUCTION ----------
     heading(doc, "5. Introduction")
-    para(doc, "Intelligent decision systems make consequential choices — what grade a student earns, whether a vehicle may proceed through an intersection — and users increasingly demand that such systems explain themselves. This report presents the Intelligent Decision Systems Laboratory (IDSL), a Python application developed for the CSE 437 practical assignment. IDSL implements two classic rule-based decision systems: an academic grading engine that assigns grades from examination scores using explicit, auditable rules, and a traffic-light decision system that controls a simulated two-direction intersection through a safe finite-state machine. Around these systems the laboratory builds an educational environment that recommends and installs a development environment (Visual Studio Code), installs and demonstrates five essential Python libraries, contrasts rule-based artificial intelligence with machine learning, and identifies the limitations of rule-based systems. The application is delivered as a modular Streamlit web application with automated tests, full documentation and this report.")
+    para(doc, "Intelligent decision systems make consequential choices - what grade a student earns, whether a vehicle may proceed through an intersection - and users increasingly demand that such systems explain themselves. This report presents the Intelligent Decision Systems Laboratory (IDSL), a Python application developed for the CSE 437 practical assignment. IDSL implements two classic rule-based decision systems: an academic grading engine that assigns grades from examination scores using explicit, auditable rules, and a traffic-light decision system that controls a simulated two-direction intersection through a safe finite-state machine. Around these systems the laboratory builds an educational environment that recommends and installs a development environment (Visual Studio Code), installs and demonstrates five essential Python libraries, contrasts rule-based artificial intelligence with machine learning, and identifies the limitations of rule-based systems. The application is delivered as a modular Streamlit web application with automated tests, full documentation and this report.")
 
     heading(doc, "6. Problem Statement")
-    para(doc, "Two everyday decision problems motivate the work. First, academic grading is repetitive, rule-driven and must be defensible: the same score must always receive the same grade, boundaries must be applied consistently, invalid scores must be rejected, and students and lecturers must be able to see why a grade was awarded. Manual marking is slow and error-prone, while opaque automation is untrustworthy. Second, traffic-light control is a safety-critical sequential decision problem: at any moment exactly one direction may be permitted to move, transitions must pass through amber and an all-red clearance interval, and faults or emergencies must drive the system to its safest state. A teaching environment is needed in which both decisions can be implemented, executed, explained, tested and safely experimented with — and in which the difference between hand-written rules and machine-learned models can be demonstrated rather than merely asserted.")
+    para(doc, "Two everyday decision problems motivate the work. First, academic grading is repetitive, rule-driven and must be defensible: the same score must always receive the same grade, boundaries must be applied consistently, invalid scores must be rejected, and students and lecturers must be able to see why a grade was awarded. Manual marking is slow and error-prone, while opaque automation is untrustworthy. Second, traffic-light control is a safety-critical sequential decision problem: at any moment exactly one direction may be permitted to move, transitions must pass through amber and an all-red clearance interval, and faults or emergencies must drive the system to its safest state. A teaching environment is needed in which both decisions can be implemented, executed, explained, tested and safely experimented with - and in which the difference between hand-written rules and machine-learned models can be demonstrated rather than merely asserted.")
 
     heading(doc, "7. Aim and Objectives")
     para(doc, "The aim of this project is to design, implement, test and document an interactive Python laboratory that demonstrates explainable rule-based decision systems through academic grading and traffic-light control.")
     para(doc, "The specific objectives are:", space_after=2)
     for o in [
         "To recommend a suitable integrated development environment (IDE) and document its installation.",
-        "To install five core Python libraries — NumPy, Pandas, Matplotlib, Scikit-learn and Seaborn — and demonstrate each within the project.",
+        "To install five core Python libraries - NumPy, Pandas, Matplotlib, Scikit-learn and Seaborn - and demonstrate each within the project.",
         "To develop a grading system program with a configurable, validated grading policy, score validation, automatic grade assignment, remarks, explanations, class analytics and CSV import/export.",
-        "To develop a traffic-light decision system implementing the Red–STOP, Yellow–PREPARE TO STOP and Green–GO rules, extended into a safe two-direction finite-state-machine simulator with countdowns, pedestrian requests, emergency and fault handling.",
+        "To develop a traffic-light decision system implementing the Red-STOP, Yellow-PREPARE TO STOP and Green-GO rules, extended into a safe two-direction finite-state-machine simulator with countdowns, pedestrian requests, emergency and fault handling.",
         "To explain the difference between Rule-Based AI and Machine Learning, including a comparative table and practical examples.",
         "To identify and explain three limitations of rule-based intelligent systems with practical examples.",
         "To verify the implementation with automated tests and document the actual results.",
@@ -173,7 +169,7 @@ def build():
     para(doc, "Visual Studio Code (VS Code), available from https://code.visualstudio.com/download, is recommended as the primary IDE for this project. It is free and open source; it provides first-class Python support through the Microsoft Python and Pylance extensions, including IntelliSense code completion, an interactive debugger, linting and environment management; its integrated terminal and Git support suit a Python project such as IDSL; it is lightweight yet extensible; and it runs identically on Windows, macOS and Linux, which matters for a laboratory class with heterogeneous student machines. Alternatives such as PyCharm offer deeper Python-specific tooling but are heavier and license-restricted in their professional editions, while lightweight editors lack IDSL's required debugging and environment-selection workflow.")
 
     heading(doc, "9. IDE Installation Procedure")
-    para(doc, "The procedure followed — and reproduced in the application's Setup page and in docs/INSTALLATION.md — is as follows:")
+    para(doc, "The procedure followed - and reproduced in the application's Setup page and in docs/INSTALLATION.md - is as follows:")
     for i, step in enumerate([
         "Install Python 3.11 or later from https://www.python.org/downloads/, ticking 'Add python.exe to PATH' on Windows; verify with python --version in a terminal.",
         "Download and install Visual Studio Code from https://code.visualstudio.com/download.",
@@ -195,15 +191,15 @@ def build():
         ["NumPy", "Fast n-dimensional arrays and numerical mathematics.", "Class statistics in app/grading/analytics.py: mean, median, standard deviation, minimum and maximum of student scores."],
         ["Pandas", "Tabular DataFrames and CSV/Excel reading and writing.", "CSV import/export in app/grading/csv_io.py and all result tables in the interface."],
         ["Matplotlib", "Foundational plotting library with fine control.", "Publication figures in this report (distribution charts, diagrams) via scripts/generate_figures.py."],
-        ["Scikit-learn", "Machine-learning algorithms and model evaluation utilities.", "The clearly separated DecisionTree demonstration in app/ml_demo/demo.py — never used for real grading."],
+        ["Scikit-learn", "Machine-learning algorithms and model evaluation utilities.", "The clearly separated DecisionTree demonstration in app/ml_demo/demo.py - never used for real grading."],
         ["Seaborn", "Statistical visualisation built on Matplotlib.", "Score-distribution histogram in the report figures (sns.histplot with pass-mark annotation)."],
     ], caption="Table 1: The five lecturer-required libraries and their roles in IDSL.")
     para(doc, "The actual verification output captured from the development environment (Python 3.11) was:")
     code_block(doc, verify_out)
 
     heading(doc, "12. System Architecture")
-    para(doc, "IDSL follows a modular architecture with a strict separation of concerns: the Streamlit interface (app/main.py) contains presentation logic only, while all decisions live in testable engine modules. The grading policy — the single source of truth for grade boundaries — sits in app/config; the grading engine, analytics and CSV handling in app/grading; the traffic decision rules and finite-state simulator in app/traffic; the optional machine-learning demo in its own app/ml_demo package, deliberately disconnected from grading; charts in app/analytics; and educational content in app/education. Tests mirror the modules under tests/unit and tests/integration.")
-    add_figure(doc, FIG / "figure_architecture.png", "Figure 1: IDSL system architecture — UI, engines, configuration, separated ML demo, tests and packaging.")
+    para(doc, "IDSL follows a modular architecture with a strict separation of concerns: the Streamlit interface (app/main.py) contains presentation logic only, while all decisions live in testable engine modules. The grading policy - the single source of truth for grade boundaries - sits in app/config; the grading engine, analytics and CSV handling in app/grading; the traffic decision rules and finite-state simulator in app/traffic; the optional machine-learning demo in its own app/ml_demo package, deliberately disconnected from grading; charts in app/analytics; and educational content in app/education. Tests mirror the modules under tests/unit and tests/integration.")
+    add_figure(doc, FIG / "figure_architecture.png", "Figure 1: IDSL system architecture - UI, engines, configuration, separated ML demo, tests and packaging.")
     para(doc, "This separation pays off directly in the lecturer's grading flexibility requirement: changing grade boundaries means editing one validated policy object (or its entries in the user interface), never hunting through decision code.")
 
     heading(doc, "13. Grading System Implementation")
@@ -213,20 +209,20 @@ def build():
     add_figure(doc, FIG / "figure_score_histogram.png", "Figure 3b: Score distribution with the pass mark annotated (Seaborn).")
 
     heading(doc, "14. Grading Algorithm and Rules")
-    para(doc, "The proposed default grading scale — an implementation assumption that the lecturer or institution may replace through the policy editor, not a lecturer-confirmed boundary set — is shown in Table 2 and Figure 4. The GradingPolicy class validates any replacement policy before use: bands must have unique non-empty labels, must lie within 0–100, and must cover the whole range with no gaps and no overlaps (integer policies step from one band's end to the next band's start, e.g. 69 to 70).")
+    para(doc, "The proposed default grading scale - an implementation assumption that the lecturer or institution may replace through the policy editor, not a lecturer-confirmed boundary set - is shown in Table 2 and Figure 4. The GradingPolicy class validates any replacement policy before use: bands must have unique non-empty labels, must lie within 0-100, and must cover the whole range with no gaps and no overlaps (integer policies step from one band's end to the next band's start, e.g. 69 to 70).")
     add_table(doc, ["Grade", "Score range", "Remark", "Result (pass mark 40)"], [
-        ["A", "70–100", "Excellent", "Pass"], ["B", "60–69", "Very Good", "Pass"],
-        ["C", "50–59", "Good", "Pass"], ["D", "45–49", "Fair", "Pass"],
-        ["E", "40–44", "Pass", "Pass"], ["F", "0–39", "Fail", "Fail"],
+        ["A", "70-100", "Excellent", "Pass"], ["B", "60-69", "Very Good", "Pass"],
+        ["C", "50-59", "Good", "Pass"], ["D", "45-49", "Fair", "Pass"],
+        ["E", "40-44", "Pass", "Pass"], ["F", "0-39", "Fail", "Fail"],
     ], caption="Table 2: Default IDSL grading rules (proposed, editable).")
-    add_figure(doc, FIG / "figure_grading_scale.png", "Figure 4: The default grading scale as a continuous 0–100 partition.")
-    para(doc, "Algorithmically, grading a score s proceeds as follows: (1) validate s (present, numeric, finite, 0 ≤ s ≤ 100); (2) find the unique band containing s; (3) compare s with the pass mark; (4) emit the grade, remark and explanation. For example, a score of 72 yields: 'Score 72 lies within the A band (70-100), so the rule 70 <= score <= 100 -> A matches. Grade A (Excellent) assigned. This is a pass because the pass mark is 40.' Every decision therefore exposes the score, the rule evaluated, the assigned grade, the remark, the reason the rule matched and the relevant boundary — the explainability the assignment demands. The core rule is a single, auditable function:")
+    add_figure(doc, FIG / "figure_grading_scale.png", "Figure 4: The default grading scale as a continuous 0-100 partition.")
+    para(doc, "Algorithmically, grading a score s proceeds as follows: (1) validate s (present, numeric, finite, 0 ≤ s ≤ 100); (2) find the unique band containing s; (3) compare s with the pass mark; (4) emit the grade, remark and explanation. For example, a score of 72 yields: 'Score 72 lies within the A band (70-100), so the rule 70 <= score <= 100 -> A matches. Grade A (Excellent) assigned. This is a pass because the pass mark is 40.' Every decision therefore exposes the score, the rule evaluated, the assigned grade, the remark, the reason the rule matched and the relevant boundary - the explainability the assignment demands. The core rule is a single, auditable function:")
     code_block(doc, "def grade(self, raw_score) -> GradeResult:\n    score = validate_score(raw_score)      # rejects <0, >100, text, gaps\n    band = self.policy.band_for(score)     # unique validated band\n    passed = self.policy.is_pass(score)    # score >= pass mark\n    ...                                    # explanation built from band")
 
     heading(doc, "15. Traffic-Light Implementation")
-    para(doc, "The traffic module has two layers. The first (app/traffic/decision.py) is the lecturer's simple decision system: a pure function mapping a signal name to an action. The second (app/traffic/simulator.py) extends it into a two-direction (North–South and East–West) finite-state machine suitable for classroom simulation. Each served direction cycles GREEN → YELLOW → ALL-RED clearance → the other direction's GREEN, with configurable green, yellow and clearance durations, a live countdown and next-state prediction, pause/resume and step controls, AUTO and MANUAL operating modes, pedestrian crossing requests that are served during the all-red clearance, an emergency mode that holds every direction at RED, a fault mode that fails safe to flashing amber, a full signal-transition history, and a system reset. Both lamp displays are derived from a single active-direction variable, which makes the unsafe configuration — both directions permitted to move — unrepresentable by construction; an is_safe() check asserts the invariant and the test suite verifies it over 500 simulated seconds.")
-    add_figure(doc, FIG / "figure_traffic_fsm.png", "Figure 5: Traffic finite-state machine — safe transitions, clearance interval, emergency/fault safe states.")
-    add_figure(doc, FIG / "figure_traffic_panel.png", "Figure 6: Simulator lamp states across a phase change (East–West remains RED while North–South moves).")
+    para(doc, "The traffic module has two layers. The first (app/traffic/decision.py) is the lecturer's simple decision system: a pure function mapping a signal name to an action. The second (app/traffic/simulator.py) extends it into a two-direction (North-South and East-West) finite-state machine suitable for classroom simulation. Each served direction cycles GREEN → YELLOW → ALL-RED clearance → the other direction's GREEN, with configurable green, yellow and clearance durations, a live countdown and next-state prediction, pause/resume and step controls, AUTO and MANUAL operating modes, pedestrian crossing requests that are served during the all-red clearance, an emergency mode that holds every direction at RED, a fault mode that fails safe to flashing amber, a full signal-transition history, and a system reset. Both lamp displays are derived from a single active-direction variable, which makes the unsafe configuration - both directions permitted to move - unrepresentable by construction; an is_safe() check asserts the invariant and the test suite verifies it over 500 simulated seconds.")
+    add_figure(doc, FIG / "figure_traffic_fsm.png", "Figure 5: Traffic finite-state machine - safe transitions, clearance interval, emergency/fault safe states.")
+    add_figure(doc, FIG / "figure_traffic_panel.png", "Figure 6: Simulator lamp states across a phase change (East-West remains RED while North-South moves).")
 
     heading(doc, "16. Traffic-Light Decision Rules")
     add_table(doc, ["Signal state", "Decision / action", "Meaning in IDSL"], [
@@ -238,10 +234,10 @@ def build():
     para(doc, "In the simulator these become per-direction permitted actions (NS and EW each show GO, PREPARE TO STOP or STOP), always guaranteeing that at most one direction is ever non-red. Emergency holds all directions at RED; a fault flashes amber in both directions and blocks the clock until an operator clears it, after which service resumes only through an all-red clearance. The application states prominently that it is educational simulation software and not certified road infrastructure control software.")
 
     heading(doc, "17. Rule-Based AI versus Machine Learning")
-    para(doc, "Rule-Based AI (symbolic or expert-system AI) represents knowledge as explicit IF–THEN rules written by humans. An inference engine matches the current facts against the rule base; when a rule's conditions hold, its conclusion is asserted. The IDSL grading engine is exactly this: IF 70 ≤ score ≤ 100 THEN grade = A. Decisions are produced by rule matching, knowledge is represented symbolically and readably, no training data is required, and every decision can be traced to the specific rule that fired — but the system knows only what its rules cover and learns nothing from experience.")
-    para(doc, "Machine Learning instead represents knowledge implicitly in a model fitted to data. The algorithm searches labelled examples for patterns and generalises them to new cases. IDSL's ML demonstration page trains a scikit-learn decision tree on synthetic historical records (score, attendance, study hours) to predict Distinction/Pass/Fail outcomes; nobody wrote its splits — they were learned. Such models handle unseen-but-similar cases and improve with data, at the cost of needing representative labelled data, retraining under drift, and (for many model families) reduced interpretability. Crucially, IDSL never misrepresents its IF–THEN grader as machine learning: the learned model is confined to a clearly labelled comparison page and never assigns a real grade.")
+    para(doc, "Rule-Based AI (symbolic or expert-system AI) represents knowledge as explicit IF-THEN rules written by humans. An inference engine matches the current facts against the rule base; when a rule's conditions hold, its conclusion is asserted. The IDSL grading engine is exactly this: IF 70 ≤ score ≤ 100 THEN grade = A. Decisions are produced by rule matching, knowledge is represented symbolically and readably, no training data is required, and every decision can be traced to the specific rule that fired - but the system knows only what its rules cover and learns nothing from experience.")
+    para(doc, "Machine Learning instead represents knowledge implicitly in a model fitted to data. The algorithm searches labelled examples for patterns and generalises them to new cases. IDSL's ML demonstration page trains a scikit-learn decision tree on synthetic historical records (score, attendance, study hours) to predict Distinction/Pass/Fail outcomes; nobody wrote its splits - they were learned. Such models handle unseen-but-similar cases and improve with data, at the cost of needing representative labelled data, retraining under drift, and (for many model families) reduced interpretability. Crucially, IDSL never misrepresents its IF-THEN grader as machine learning: the learned model is confined to a clearly labelled comparison page and never assigns a real grade.")
     add_table(doc, ["Dimension", "Rule-Based AI", "Machine Learning"], [
-        ["Definition", "Human-written IF–THEN rules.", "Patterns learned from data."],
+        ["Definition", "Human-written IF-THEN rules.", "Patterns learned from data."],
         ["Decision production", "Matching rule fires.", "Trained model applied to inputs."],
         ["Knowledge representation", "Symbolic rules (readable).", "Numeric parameters / learned trees."],
         ["Knowledge source", "Domain experts.", "Historical labelled examples."],
@@ -255,19 +251,19 @@ def build():
     ], caption="Table 4: Rule-Based AI versus Machine Learning.")
 
     heading(doc, "18. Three Limitations of Rule-Based AI")
-    para(doc, "1. Limited flexibility (brittleness). A rule-based system knows only what its rules cover. A case matching no rule — or several conflicting rules — cannot be reasoned about; the system fails or behaves unpredictably. For example, a grader whose bands were written only for integers would have no grade for 69.5 unless a boundary rule was anticipated. IDSL mitigates this with a gap-free validated policy, explicit input rejection and human escalation, but the fundamental brittleness remains.")
+    para(doc, "1. Limited flexibility (brittleness). A rule-based system knows only what its rules cover. A case matching no rule - or several conflicting rules - cannot be reasoned about; the system fails or behaves unpredictably. For example, a grader whose bands were written only for integers would have no grade for 69.5 unless a boundary rule was anticipated. IDSL mitigates this with a gap-free validated policy, explicit input rejection and human escalation, but the fundamental brittleness remains.")
     para(doc, "2. Difficult maintenance as rules increase. Rules interact: changing one boundary can silently alter dependent behaviour, create overlaps or contradict other rules. If a university moved its pass mark from 40 to 45, every hard-coded '40' and '44' across a naive codebase would need a consistent edit. IDSL mitigates this by centralising boundaries in one validated configuration with regression tests, yet large rule bases still become hard to trace and change safely.")
-    para(doc, "3. Lack of automatic learning and adaptation. Rules are frozen until a human updates them. If cohorts, examinations or traffic patterns change, performance drifts with no self-correction — fixed A–F boundaries, for instance, cannot notice that an easier paper has shifted the whole score distribution. Periodic human review, outcome monitoring and (where appropriate) a clearly separated learned component are the standard remedies.")
+    para(doc, "3. Lack of automatic learning and adaptation. Rules are frozen until a human updates them. If cohorts, examinations or traffic patterns change, performance drifts with no self-correction - fixed A-F boundaries, for instance, cannot notice that an easier paper has shifted the whole score distribution. Periodic human review, outcome monitoring and (where appropriate) a clearly separated learned component are the standard remedies.")
 
     heading(doc, "19. Implementation Screenshots")
-    para(doc, "The figures below are demonstration outputs rendered directly from the implemented engines (the sandbox used for development could not download a browser for pixel screenshots; the Streamlit application itself was verified running over HTTP and page-by-page through Streamlit's AppTest harness). Figure 2 (Section 13) shows the grading table, Figures 3a–3b the charts, Figures 5–6 the traffic machine, and Figure 1 the architecture. The live application presents the same content interactively: a Home dashboard with requirement checklist, the Grading page with policy editor and result cards, the Traffic page with lamp displays and history, an Analytics page, the Rule-Based vs ML and ML Demo pages, and the Setup page with live library versions.")
+    para(doc, "The figures below are demonstration outputs rendered directly from the implemented engines (the sandbox used for development could not download a browser for pixel screenshots; the Streamlit application itself was verified running over HTTP and page-by-page through Streamlit's AppTest harness). Figure 2 (Section 13) shows the grading table, Figures 3a-3b the charts, Figures 5-6 the traffic machine, and Figure 1 the architecture. The live application presents the same content interactively: a Home dashboard with requirement checklist, the Grading page with policy editor and result cards, the Traffic page with lamp displays and history, an Analytics page, the Rule-Based vs ML and ML Demo pages, and the Setup page with live library versions.")
 
     heading(doc, "20. Test Cases")
     para(doc, "Automated tests (pytest, 65 tests in tests/unit and tests/integration) cover: every grading boundary (0, 39, 40, 44, 45, 49, 50, 59, 60, 69, 70, 100 plus mid-band values); invalid scores (negative, above 100, non-numeric, empty, missing, NaN, boolean); explanation completeness; competition ranking; custom and invalid policies (gaps, overlaps, duplicate labels); class statistics; CSV export→import round-trip, row-level validation errors, duplicate handling and missing columns; the simple traffic rules including invalid states; FSM transition sequences and a 500-tick safety-invariant run; pause/resume; pedestrian serving; emergency and fault safe states and recovery; reset; manual mode; invalid configuration; ML-demo training; importability of all five required libraries; and the end-to-end CSV→engine→analytics→export pipeline. Representative cases are tabulated below; the full suite is executed by pytest -q.")
     add_table(doc, ["Area", "Case", "Expected"], [
         ["Grading", "score = 69 / 70 / 100", "B / A / A"],
         ["Grading", "score = -5, 150, 'abc', empty", "Rejected with explanation"],
-        ["Policy", "bands 70–100 and 0–60", "Rejected: overlap (61–69 gap)"],
+        ["Policy", "bands 70-100 and 0-60", "Rejected: overlap (61-69 gap)"],
         ["CSV", "duplicate student_id rows", "First kept; duplicate reported"],
         ["Traffic", "decide('purple')", "INVALID STATE reported"],
         ["Traffic FSM", "500 ticks, mixed durations", "Never both directions moving"],
@@ -276,14 +272,14 @@ def build():
     ], caption="Table 5: Representative test cases (see tests/ for the full suite).")
 
     heading(doc, "21. Actual Test Outputs")
-    para(doc, "The outputs below were captured by executing the test suite and the verification script during preparation of this report — they are the project's genuine results, not illustrations:")
+    para(doc, "The outputs below were captured by executing the test suite and the verification script during preparation of this report - they are the project's genuine results, not illustrations:")
     code_block(doc, tests_out[-1500:])
     para(doc, "Library verification (head of output):")
     code_block(doc, "\n".join(verify_out.splitlines()[:9]))
-    para(doc, "A headless run of the command-line demo (scripts/run_grading_demo.py) additionally exercised end-to-end grading, invalid-input rejection, ranking, the traffic decisions and a short simulation, printing the sample-class mean of 58.1 with a pass rate of 80% (12 of 15), consistent with Figures 2–3.")
+    para(doc, "A headless run of the command-line demo (scripts/run_grading_demo.py) additionally exercised end-to-end grading, invalid-input rejection, ranking, the traffic decisions and a short simulation, printing the sample-class mean of 58.1 with a pass rate of 80% (12 of 15), consistent with Figures 2-3.")
 
     heading(doc, "22. Results and Discussion")
-    para(doc, "All 65 automated tests pass. The grading engine assigns every boundary score correctly, rejects every invalid input class with a human-readable reason, ranks tied students by competition ranking, and round-trips CSV data losslessly (valid rows) while reporting malformed rows. The traffic simulator maintains its safety invariant across long randomised-duration runs, serves pedestrian requests only at the all-red clearance, and always recovers from emergency or fault through clearance — the behaviours a lecturer can most easily probe interactively. The ML demonstration trains successfully and reports its agreement with the rules, making the abstract rule-versus-learning contrast concrete and measurable. Discussion must also note what the results do not show: the sample class is synthetic teaching data, the ML figures are training-set agreement rather than held-out evaluation, and the traffic model omits vehicle dynamics. These are stated plainly in the application and in Section 23 rather than dressed up as stronger claims.")
+    para(doc, "All 65 automated tests pass. The grading engine assigns every boundary score correctly, rejects every invalid input class with a human-readable reason, ranks tied students by competition ranking, and round-trips CSV data losslessly (valid rows) while reporting malformed rows. The traffic simulator maintains its safety invariant across long randomised-duration runs, serves pedestrian requests only at the all-red clearance, and always recovers from emergency or fault through clearance - the behaviours a lecturer can most easily probe interactively. The ML demonstration trains successfully and reports its agreement with the rules, making the abstract rule-versus-learning contrast concrete and measurable. Discussion must also note what the results do not show: the sample class is synthetic teaching data, the ML figures are training-set agreement rather than held-out evaluation, and the traffic model omits vehicle dynamics. These are stated plainly in the application and in Section 23 rather than dressed up as stronger claims.")
 
     heading(doc, "23. Limitations of the Implementation")
     for t in [
@@ -306,15 +302,15 @@ def build():
         para(doc, t, bullet=True, space_after=0)
 
     heading(doc, "25. Conclusion")
-    para(doc, "IDSL meets every element of the CSE 437 practical assignment — IDE recommendation and installation, five demonstrated Python libraries, a grading-system program, a traffic-light decision system, the Rule-Based AI versus Machine Learning comparison and three limitations of rule-based systems — and carries each beyond a classroom minimum into a modular, tested, explainable application. Its central lesson is also its design principle: rules that must be defended (grades, signal safety) should be explicit, validated and traceable, while learned models should be used — and labelled — as what they are. A lecturer can assess every requirement from the interface, a developer can inspect and test every engine, and an employer can see portfolio-grade engineering practice.")
+    para(doc, "IDSL meets every element of the CSE 437 practical assignment - IDE recommendation and installation, five demonstrated Python libraries, a grading-system program, a traffic-light decision system, the Rule-Based AI versus Machine Learning comparison and three limitations of rule-based systems - and carries each beyond a classroom minimum into a modular, tested, explainable application. Its central lesson is also its design principle: rules that must be defended (grades, signal safety) should be explicit, validated and traceable, while learned models should be used - and labelled - as what they are. A lecturer can assess every requirement from the interface, a developer can inspect and test every engine, and an employer can see portfolio-grade engineering practice.")
 
     heading(doc, "26. References")
     for t in [
         "Russell, S. and Norvig, P. Artificial Intelligence: A Modern Approach. Pearson. (Rule-based systems, expert systems and machine learning foundations.)",
-        "Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 12, 2825–2830.",
+        "Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 12, 2825-2830.",
         "McKinney, W. (2010). Data Structures for Statistical Computing in Python. Proc. 9th Python in Science Conference. (Pandas.)",
-        "Harris, C.R. et al. (2020). Array programming with NumPy. Nature, 585, 357–362.",
-        "Hunter, J.D. (2007). Matplotlib: A 2D graphics environment. Computing in Science & Engineering, 9(3), 90–95.",
+        "Harris, C.R. et al. (2020). Array programming with NumPy. Nature, 585, 357-362.",
+        "Hunter, J.D. (2007). Matplotlib: A 2D graphics environment. Computing in Science & Engineering, 9(3), 90-95.",
         "Waskom, M.L. (2021). Seaborn: Statistical data visualization. Journal of Open Source Software, 6(60), 3021.",
         "Streamlit documentation. https://docs.streamlit.io (application framework).",
         "Visual Studio Code. https://code.visualstudio.com (recommended IDE).",

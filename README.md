@@ -7,11 +7,13 @@
 
 **CSE 437 Practical Project** · Python 3.11 · Streamlit · Pytest
 
-IDSL fulfils every requirement of the CSE 437 practical assignment — recommending
+**Submitted by:** KERIPE OLUFEMI BENUA (Matriculation Number: 230591272) - Lagos State University, Ojo - CSE 437 - December 21st, 2026
+
+IDSL fulfils every requirement of the CSE 437 practical assignment - recommending
 and installing an IDE (Visual Studio Code), installing five Python libraries
 (NumPy, Pandas, Matplotlib, Scikit-learn, Seaborn), building a grading-system
 program, building a traffic-light decision system, explaining Rule-Based AI vs
-Machine Learning, and identifying three limitations of rule-based systems — and
+Machine Learning, and identifying three limitations of rule-based systems - and
 extends each into a tested, documented, portfolio-grade application.
 
 > ⚠️ The traffic simulator is **educational software only**. It is not certified
@@ -19,10 +21,10 @@ extends each into a tested, documented, portfolio-grade application.
 
 ## Features
 
-### 🎓 Module One — Intelligent Academic Grading System
+### 🎓 Module One - Intelligent Academic Grading System
 - Configurable grading policy (edit boundaries in the UI; validated to cover
-  0–100 with no gaps/overlaps — no code edits needed)
-- Default proposed scale: **A 70–100 · B 60–69 · C 50–59 · D 45–49 · E 40–44 · F 0–39**
+  0-100 with no gaps/overlaps - no code edits needed)
+- Default proposed scale: **A 70-100 · B 60-69 · C 50-59 · D 45-49 · E 40-44 · F 0-39**
   *(implementation assumption, not lecturer-confirmed)*
 - Single-score grading with full explanations (score, rule, boundary, remark, why)
 - Multiple students, rankings, result cards, search/filter, CSV import/export
@@ -30,7 +32,7 @@ extends each into a tested, documented, portfolio-grade application.
 - Class analytics: mean, median, standard deviation, min/max, grade distribution,
   pass/fail statistics (NumPy/Pandas), interactive Plotly charts
 
-### 🚦 Module Two — Traffic-Light Decision System & Simulator
+### 🚦 Module Two - Traffic-Light Decision System & Simulator
 - Lecturer's simple rules: Red → STOP, Yellow → PREPARE TO STOP, Green → GO,
   invalid → reported
 - Two-direction (NS/EW) finite-state machine with guaranteed safety invariant:
@@ -44,7 +46,7 @@ extends each into a tested, documented, portfolio-grade application.
 - Dedicated educational module: definitions, comparison table, worked examples,
   and the three limitations of rule-based systems with mitigations
 - A **clearly separated** scikit-learn DecisionTree demo (synthetic historical
-  data) that never grades real students — learn the contrast, don't confuse them
+  data) that never grades real students - learn the contrast, don't confuse them
 
 ### ⚙️ Setup & Libraries
 - VS Code recommendation with complete installation/interpreter/virtualenv steps
@@ -102,14 +104,14 @@ python scripts/run_grading_demo.py
 pytest -q
 ```
 
-**IDE:** Visual Studio Code — https://code.visualstudio.com/download
+**IDE:** Visual Studio Code - https://code.visualstudio.com/download
 (full procedure in [`docs/INSTALLATION.md`](docs/INSTALLATION.md)).
 
 ## Configuration
 
-Grading boundaries live in one place — `app/config/grading_policy.py`
-(`GradingPolicy`) — and can be edited at runtime on the Grading page's
-*Grading policy* panel. The policy is validated: bands must cover 0–100
+Grading boundaries live in one place - `app/config/grading_policy.py`
+(`GradingPolicy`) - and can be edited at runtime on the Grading page's
+*Grading policy* panel. The policy is validated: bands must cover 0-100
 exactly, with unique grade labels and no gaps or overlaps.
 
 Traffic durations are configurable in the simulator UI
@@ -120,7 +122,7 @@ Traffic durations are configurable in the simulator UI
 ```
 app/
   main.py            Streamlit application (8 pages)
-  config/            GradingPolicy — single source of truth for boundaries
+  config/            GradingPolicy - single source of truth for boundaries
   grading/           Engine, analytics, CSV IO, sample data
   traffic/           Simple decision rules + FSM simulator
   ml_demo/           Separated scikit-learn comparison demo
@@ -142,7 +144,7 @@ pytest -q            # 65 tests: grading boundaries & invalid input, policy
                      # fault/manual behaviour, ML demo, library imports
 ```
 
-See [`docs/TESTING.md`](docs/TESTING.md) and report §20–21 for actual outputs.
+See [`docs/TESTING.md`](docs/TESTING.md) and report §20-21 for actual outputs.
 
 ## Known Limitations
 
@@ -167,13 +169,13 @@ demo separated from grading.
 
 ## Documentation
 
-- [`docs/INSTALLATION.md`](docs/INSTALLATION.md) — IDE, Python, libraries, troubleshooting
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — design and module map
-- [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) — page-by-page usage
-- [`docs/TESTING.md`](docs/TESTING.md) — test strategy and results
-- [`docs/COMPLIANCE_MATRIX.md`](docs/COMPLIANCE_MATRIX.md) — requirement → evidence
-- [`docs/IDSL_Practical_Report.docx`](docs/IDSL_Practical_Report.docx) — CSE 437 report
+- [`docs/INSTALLATION.md`](docs/INSTALLATION.md) - IDE, Python, libraries, troubleshooting
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) - design and module map
+- [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) - page-by-page usage
+- [`docs/TESTING.md`](docs/TESTING.md) - test strategy and results
+- [`docs/COMPLIANCE_MATRIX.md`](docs/COMPLIANCE_MATRIX.md) - requirement → evidence
+- [`docs/IDSL_Practical_Report.docx`](docs/IDSL_Practical_Report.docx) - CSE 437 report
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT - see [`LICENSE`](LICENSE).

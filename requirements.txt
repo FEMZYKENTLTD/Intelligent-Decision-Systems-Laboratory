@@ -1,4 +1,4 @@
-# IDSL dependencies — versions verified in the development environment
+# IDSL dependencies - versions verified in the development environment
 # (Python 3.11). The five lecturer-required libraries are marked ★.
 numpy==2.4.6          # ★ numerical arrays / class statistics
 pandas==3.1.2         # ★ tabular data / CSV import-export
