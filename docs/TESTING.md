@@ -1,6 +1,6 @@
 # Testing - IDSL
 
-Tool: **pytest**. Run: `pytest -q` (65 tests, all passing at delivery).
+Tool: **pytest**. Run: `pytest -q` (71 tests, all passing at delivery).
 
 | Area | Coverage |
 |---|---|
@@ -14,6 +14,7 @@ Tool: **pytest**. Run: `pytest -q` (65 tests, all passing at delivery).
 | Traffic FSM | transition sequence, 500-tick safety invariant, pause/resume, pedestrian serving, emergency, fault recovery, reset, manual mode, invalid config |
 | ML demo | trains, feature importances, agreement metric |
 | Libraries | numpy/pandas/matplotlib/sklearn/seaborn importable with versions |
+| Website (Pages) | Interactive grading/traffic/ML labs present, full RB-vs-ML content, no long dashes |
 | Integration | CSV→engine→analytics→export pipeline; long-run traffic safety |
 
 UI verification: every Streamlit page was executed headlessly (AppTest) and

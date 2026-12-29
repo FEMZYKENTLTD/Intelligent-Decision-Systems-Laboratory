@@ -4,110 +4,270 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IDSL - Intelligent Decision Systems Laboratory (CSE 437)</title>
-<meta name="description" content="An interactive Python laboratory for explainable Rule-Based AI, intelligent academic grading and interactive traffic-light decision simulation.">
+<meta name="description" content="Interactive laboratory: grade your own students, simulate a safe traffic-light intersection, and compare Rule-Based AI with Machine Learning - right in your browser.">
 <style>
-  :root{--navy:#0B2C4A;--blue:#14608C;--sky:#2E86AB;--ink:#16222E;--muted:#5A6B7B;--bg:#F4F8FB;--card:#fff;--green:#1E9E57;--amber:#E8A100;--red:#D93A2B}
+  :root{--navy:#0B2C4A;--blue:#14608C;--sky:#2E86AB;--ink:#16222E;--muted:#5A6B7B;--bg:#F4F8FB;--card:#fff;--green:#1E9E57;--amber:#B97A00;--red:#D93A2B;--line:#D8E4EE}
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
   a{color:var(--blue)} .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
   header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:56px 0 44px}
-  header h1{font-size:2.2rem;margin:0 0 8px;line-height:1.2} header p{color:#D9EEF9;max-width:760px;margin:0}
+  header h1{font-size:2.2rem;margin:0 0 8px;line-height:1.2} header p{color:#D9EEF9;max-width:780px;margin:0}
   .badges{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
   .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:4px 12px;font-size:.82rem}
   .cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:700;text-decoration:none}
-  .btn-primary{background:#fff;color:var(--navy)} .btn-ghost{border:1.5px solid #fff;color:#fff}
+  .btn{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none;border:1.5px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;font-size:.95rem}
+  .btn:hover{filter:brightness(1.12)} .btn-ghost2{background:#fff;color:var(--navy)}
+  .btn-light{background:#fff;color:var(--navy);border-color:#fff} .btn-outline{background:transparent;color:#fff;border-color:#fff}
+  .btn-sm{padding:6px 12px;font-size:.85rem} .btn-danger{background:var(--red);border-color:var(--red)} .btn-warn{background:#E8A100;border-color:#E8A100;color:#231a00}
+  .btn-plain{background:#EEF4FA;color:var(--navy);border-color:var(--line)}
   nav{background:var(--navy);padding:10px 0;position:sticky;top:0;z-index:5}
   nav .wrap{display:flex;gap:18px;flex-wrap:wrap} nav a{color:#D9EEF9;text-decoration:none;font-size:.92rem} nav a:hover{color:#fff}
   section{padding:38px 0 6px} h2{font-size:1.55rem;margin:0 0 12px;color:var(--navy)} h3{color:var(--blue);margin:20px 0 6px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
-  .card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(11,44,74,.08)}
+  .card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(11,44,74,.08);border:1px solid var(--line)}
   .card h3{margin-top:0;font-size:1.12rem} .card p{color:var(--muted);margin:0}
+  .lab{background:var(--card);border:2px solid var(--blue);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 18px rgba(11,44,74,.12)}
+  .lab h3{margin-top:0;font-size:1.25rem}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:10px 0}
+  .field{display:flex;flex-direction:column;gap:4px} .field label{font-size:.82rem;font-weight:700;color:var(--navy)}
+  input,select{padding:9px 10px;border:1.5px solid var(--line);border-radius:9px;font-size:.95rem;background:#fff;color:var(--ink)}
+  input[type=range]{width:220px;padding:0}
+  .result{border-radius:12px;padding:14px 18px;margin:12px 0;display:none}
+  .result.show{display:block} .result.ok{background:#E7F6EC;border:1px solid var(--green)} .result.bad{background:#FDECEA;border:1px solid var(--red)} .result.info{background:#EAF2FA;border:1px solid var(--sky)}
+  .result strong{font-size:1.1rem}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(11,44,74,.08)}
+  th,td{padding:9px 12px;text-align:left;font-size:.92rem} th{background:var(--blue);color:#fff} tr:nth-child(even) td{background:#EFF5FA}
+  .scrollx{overflow-x:auto}
   figure{margin:14px 0} figure img{width:100%;border-radius:12px;box-shadow:0 2px 12px rgba(11,44,74,.12);background:#fff}
   figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:6px}
-  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(11,44,74,.08)}
-  th,td{padding:10px 14px;text-align:left;font-size:.94rem} th{background:var(--blue);color:#fff} tr:nth-child(even) td{background:#EFF5FA}
-  code{background:#0B2C4A;color:#CFE8F7;border-radius:8px;padding:16px;display:block;overflow-x:auto;white-space:pre;font-size:.86rem}
-  .lampbox{background:#1c1c22;border-radius:18px;padding:16px 10px;width:110px;margin:8px auto;text-align:center}
-  .lamp{width:60px;height:60px;border-radius:50%;margin:8px auto;background:#33333d;transition:all .3s}
-  .lamp.r.on{background:#FF3B30;box-shadow:0 0 26px #FF3B30}.lamp.a.on{background:#FFCC00;box-shadow:0 0 26px #FFCC00}.lamp.g.on{background:#28D17C;box-shadow:0 0 26px #28D17C}
-  .action{font-weight:800;text-align:center;font-size:1.15rem}
-  .demo{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:640px){.demo{grid-template-columns:1fr}}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:10px 0}
+  summary{cursor:pointer;font-weight:800;color:var(--navy);font-size:1.02rem}
+  details p{color:var(--ink)} .mitig{background:#EAF2FA;border-radius:8px;padding:8px 12px}
+  code.cmd{background:#0B2C4A;color:#CFE8F7;border-radius:8px;padding:16px;display:block;overflow-x:auto;white-space:pre;font-size:.86rem}
+  inline-code,code.inline{background:#EAF2FA;color:var(--navy);border-radius:6px;padding:1px 6px;font-size:.9em}
+  .lampbox{background:#1c1c22;border-radius:18px;padding:14px 10px;width:104px;margin:6px auto;text-align:center}
+  .lamp{width:56px;height:56px;border-radius:50%;margin:7px auto;background:#33333d;transition:all .25s}
+  .lamp.r.on{background:#FF3B30;box-shadow:0 0 24px #FF3B30}.lamp.a.on{background:#FFCC00;box-shadow:0 0 24px #FFCC00}.lamp.g.on{background:#28D17C;box-shadow:0 0 24px #28D17C}
+  .action{font-weight:800;text-align:center;font-size:1.05rem;margin:2px 0 8px}
+  .tlgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media(max-width:640px){.tlgrid{grid-template-columns:1fr}}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .hist{background:#0B2C4A;color:#CFE8F7;border-radius:10px;padding:12px 16px;font-size:.82rem;max-height:190px;overflow:auto}
+  .hist div{white-space:nowrap} .statb{font-weight:800;color:var(--navy)} .ok{color:var(--green);font-weight:700}
+  pre.tree{background:#0B2C4A;color:#CFE8F7;border-radius:10px;padding:14px;overflow-x:auto;font-size:.8rem}
   .warn{background:#FFF4E0;border:1px solid #E8A100;border-radius:12px;padding:14px 18px}
   footer{background:var(--navy);color:#BFD9EA;margin-top:44px;padding:28px 0;font-size:.9rem}
-  .ok{color:var(--green);font-weight:700}
+  .small{font-size:.85rem;color:var(--muted)}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <h1>🧪 Intelligent Decision Systems Laboratory (IDSL)</h1>
+    <h1>&#129assistant; Intelligent Decision Systems Laboratory (IDSL)</h1>
     <p>An interactive Python laboratory for developing, simulating and analysing rule-based
     intelligent decision systems - featuring academic grading automation, traffic-light control
     simulation, explainable decision logic and software engineering demonstrations.</p>
     <div class="badges">
       <span class="badge">CSE 437 Practical</span><span class="badge">Python 3.11</span>
-      <span class="badge">Streamlit</span><span class="badge">65 tests passing</span><span class="badge">MIT</span>
+      <span class="badge">Streamlit</span><span class="badge" id="testBadge">71 tests passing</span><span class="badge">MIT</span>
     </div>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/raw/refs/heads/main/IDSL.zip">⬇️ Download IDSL.zip</a>
-      <a class="btn btn-ghost" href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/blob/main/docs/IDSL_Practical_Report.docx">📄 Practical Report (.docx)</a>
-      <a class="btn btn-ghost" href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory">View source on GitHub</a>
+      <a class="btn btn-light" href="#try">Try the interactive labs below</a>
+      <a class="btn btn-outline" href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/raw/refs/heads/main/IDSL.zip">Download IDSL.zip</a>
+      <a class="btn btn-outline" href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/blob/main/docs/IDSL_Practical_Report.docx">Practical Report (.docx)</a>
+      <a class="btn btn-outline" href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory">View source on GitHub</a>
     </div>
   </div>
 </header>
 <nav><div class="wrap">
-  <a href="#grading">Grading</a><a href="#traffic">Traffic</a><a href="#ml">Rule-Based vs ML</a>
-  <a href="#setup">Setup &amp; Libraries</a><a href="#run">Run the app</a><a href="#requirements">Requirements</a>
+  <a href="#try-grading">Grade your students</a><a href="#try-traffic">Traffic simulator</a>
+  <a href="#ml">Rule-Based vs ML</a><a href="#try-ml">Train a model</a>
+  <a href="#setup">Setup</a><a href="#run">Run the full app</a><a href="#requirements">Requirements</a>
 </div></nav>
 
-<main class="wrap">
-  <section id="grading">
-    <h2>🎓 Module One - Intelligent Academic Grading System</h2>
-    <p>A configurable, explainable rule-based grading engine. Change the boundaries in the app -
-    no code edits - and every decision shows its score, the rule evaluated, the boundary, the
-    grade, the remark and <em>why</em> the rule matched. Includes validation, rankings, class
-    statistics (mean, median, standard deviation, pass rate), search/filter and CSV import/export.</p>
-    <div class="grid">
-      <div class="card"><h3>Default scale (proposed, editable)</h3><p>A 70-100 Excellent · B 60-69 Very Good · C 50-59 Good · D 45-49 Fair · E 40-44 Pass · F 0-39 Fail. Pass mark 40.</p></div>
-      <div class="card"><h3>Explainability</h3><p>“Score 72 lies within the A band (70-100), so the rule ‘70 ≤ score ≤ 100 → A’ matches…” - every grade is auditable.</p></div>
-      <div class="card"><h3>Data</h3><p>Import CSV (<code style="display:inline;background:none;color:inherit;padding:0">student_id,name,score</code>) with per-row errors and duplicate detection; export the full class report.</p></div>
+<main class="wrap" id="try">
+  <section id="try-grading">
+    <h2>&#127891; Interactive Lab 1 - Intelligent Academic Grading System</h2>
+    <p>Enter <strong>your own choices</strong> and get corresponding results instantly. This is the same
+    explainable rule-based logic as the Python engine: change a score, change the boundaries, build
+    your own class list - every grade shows its rule, boundary and reason.</p>
+
+    <div class="lab">
+      <h3>Single-score quick grade</h3>
+      <div class="row">
+        <div class="field"><label for="qName">Student name (optional)</label><input id="qName" type="text" placeholder="e.g. Adaeze Okafor"></div>
+        <div class="field"><label for="qScore">Score (0-100)</label><input id="qScore" type="number" min="0" max="100" step="1" value="72"></div>
+        <div class="field"><label for="qRange">Or slide</label><input id="qRange" type="range" min="0" max="100" value="72"></div>
+        <button class="btn" id="gradeBtn" type="button">Grade this score</button>
+      </div>
+      <div class="result" id="gradeResult" role="status"></div>
+
+      <details>
+        <summary>Edit grading policy (lower bounds)</summary>
+        <p class="small">Bands must descend without gaps or overlaps and the lowest must start at 0. Try A=80, B=65, C=50, D=45, E=40 - watch grades change.</p>
+        <div class="row">
+          <div class="field"><label>A from</label><input id="bA" type="number" value="70" min="1" max="100"></div>
+          <div class="field"><label>B from</label><input id="bB" type="number" value="60" min="1" max="99"></div>
+          <div class="field"><label>C from</label><input id="bC" type="number" value="50" min="1" max="98"></div>
+          <div class="field"><label>D from</label><input id="bD" type="number" value="45" min="1" max="97"></div>
+          <div class="field"><label>E from</label><input id="bE" type="number" value="40" min="1" max="96"></div>
+          <div class="field"><label>Pass mark</label><input id="bPass" type="number" value="40" min="0" max="100"></div>
+          <button class="btn btn-plain" id="policyBtn" type="button">Apply policy</button>
+          <button class="btn btn-plain" id="policyReset" type="button">Reset default</button>
+        </div>
+        <div class="result info" id="policyMsg"></div>
+        <div class="scrollx"><table id="policyTable"><thead><tr><th>Grade</th><th>Range</th><th>Remark</th></tr></thead><tbody></tbody></table></div>
+      </details>
+
+      <h3 style="margin-top:24px">Build your own class</h3>
+      <div class="row">
+        <div class="field"><label for="cId">Student ID</label><input id="cId" type="text" placeholder="IDSL001"></div>
+        <div class="field"><label for="cName">Name</label><input id="cName" type="text" placeholder="Student name"></div>
+        <div class="field"><label for="cScore">Score</label><input id="cScore" type="number" min="0" max="100" value="55"></div>
+        <button class="btn" id="addBtn" type="button">Add student</button>
+        <button class="btn btn-plain" id="sampleBtn" type="button">Load 15-student sample class</button>
+        <button class="btn btn-plain" id="clearBtn" type="button">Clear all</button>
+        <button class="btn btn-plain" id="csvBtn" type="button">Download class CSV</button>
+      </div>
+      <div class="row">
+        <div class="field"><label for="searchBox">Search table</label><input id="searchBox" type="text" placeholder="name or ID"></div>
+        <div class="field"><label for="gradeFilter">Filter by grade</label>
+          <select id="gradeFilter"><option value="">All grades</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></div>
+      </div>
+      <div class="result" id="classMsg"></div>
+      <p id="classStats" class="statb">No students yet - add one above or load the sample class.</p>
+      <div class="scrollx"><table id="classTable"><thead><tr><th>ID</th><th>Name</th><th>Score</th><th>Grade</th><th>Remark</th><th>Result</th><th>Rank</th><th></th></tr></thead><tbody></tbody></table></div>
+      <p class="small">Individual explanation: click a row's grade... or use the quick-grade box above - every decision prints its matched rule and boundary.</p>
     </div>
-    <figure><img src="assets/figure_grading_table.png" alt="Sample class results table"><figcaption>Sample-class results produced by the grading engine (mean 58.1, pass rate 80%).</figcaption></figure>
-    <div class="demo">
+
+    <figure><img src="assets/figure_grading_table.png" alt="Sample class results table"><figcaption>Sample-class results produced by the Python grading engine (mean 58.1, pass rate 80%).</figcaption></figure>
+    <div class="grid">
       <figure><img src="assets/figure_grade_distribution.png" alt="Grade distribution chart"><figcaption>Grade distribution (Matplotlib).</figcaption></figure>
       <figure><img src="assets/figure_score_histogram.png" alt="Score distribution histogram"><figcaption>Score distribution with pass mark (Seaborn).</figcaption></figure>
     </div>
   </section>
 
-  <section id="traffic">
-    <h2>🚦 Module Two - Traffic-Light Decision System</h2>
+  <section id="try-traffic">
+    <h2>&#128663; Interactive Lab 2 - Traffic-Light Decision Simulator</h2>
     <p>The lecturer’s simple rules - <strong>Red → STOP</strong>, <strong>Yellow → PREPARE TO STOP</strong>,
     <strong>Green → GO</strong>, anything else reported as invalid - extended into a safe two-direction
-    finite-state machine with all-red clearance, countdowns, pedestrian requests, emergency hold
-    and fault (flashing-amber) safe states. North-South and East-West can never move together.</p>
-    <div class="card" style="max-width:420px;margin:0 auto">
-      <h3 style="text-align:center">Try the simple decision rules</h3>
-      <div class="lampbox"><div class="lamp r" id="l-r"></div><div class="lamp a" id="l-a"></div><div class="lamp g on" id="l-g"></div></div>
-      <p class="action" id="action">GO</p>
-      <p style="text-align:center"><button id="cycleBtn" class="btn btn-primary" style="border:1.5px solid var(--blue);cursor:pointer">Cycle signal ▸</button></p>
+    finite-state machine. Press the controls, change the durations, request a pedestrian crossing,
+    trigger an emergency: North-South and East-West can <strong>never</strong> move together.</p>
+
+    <div class="lab">
+      <div class="row">
+        <div class="field"><label>Green (s)</label><input id="tGreen" type="number" value="6" min="2" max="30"></div>
+        <div class="field"><label>Yellow (s)</label><input id="tYellow" type="number" value="2" min="1" max="6"></div>
+        <div class="field"><label>All-red clearance (s)</label><input id="tClear" type="number" value="2" min="1" max="6"></div>
+        <div class="field"><label>Mode</label><select id="tMode"><option>AUTO</option><option>MANUAL</option></select></div>
+        <button class="btn btn-plain" id="tApply" type="button">Apply durations &amp; reset</button>
+      </div>
+      <div class="tlgrid">
+        <div><p class="action">North-South</p><div class="lampbox"><div class="lamp r" id="ns-r"></div><div class="lamp a" id="ns-a"></div><div class="lamp g" id="ns-g"></div></div><p class="action" id="nsAction">GO</p></div>
+        <div><p class="action">East-West</p><div class="lampbox"><div class="lamp r" id="ew-r"></div><div class="lamp a" id="ew-a"></div><div class="lamp g" id="ew-g"></div></div><p class="action" id="ewAction">STOP</p></div>
+      </div>
+      <p class="statb" id="tStatus">State: GREEN · Countdown: 6s</p>
+      <div class="controls">
+        <button class="btn btn-sm" id="tPlay" type="button">Pause</button>
+        <button class="btn btn-sm btn-plain" id="tStep1" type="button">Step +1s</button>
+        <button class="btn btn-sm btn-plain" id="tStep5" type="button">Step +5s</button>
+        <button class="btn btn-sm btn-plain" id="tManual" type="button">Manual advance</button>
+        <button class="btn btn-sm btn-plain" id="tPed" type="button">Pedestrian request</button>
+        <button class="btn btn-sm btn-danger" id="tEmerg" type="button">Emergency hold</button>
+        <button class="btn btn-sm btn-plain" id="tEmergClear" type="button">Clear emergency</button>
+        <button class="btn btn-sm btn-warn" id="tFault" type="button">Inject fault</button>
+        <button class="btn btn-sm btn-plain" id="tFaultClear" type="button">Clear fault</button>
+        <button class="btn btn-sm btn-plain" id="tReset" type="button">Reset</button>
+      </div>
+      <p class="small">Try an invalid input too: <input id="tInvalid" type="text" placeholder="type a signal, e.g. purple" style="width:200px"> <button class="btn btn-sm btn-plain" id="tDecide" type="button">Decide</button> <span id="tDecideOut" class="statb"></span></p>
+      <h3>Signal transition history</h3>
+      <div class="hist" id="tHistory"></div>
     </div>
     <figure><img src="assets/figure_traffic_panel.png" alt="Traffic simulator lamp states"><figcaption>Simulator phase change: while North-South moves, East-West stays RED.</figcaption></figure>
     <figure><img src="assets/figure_traffic_fsm.png" alt="Traffic finite-state machine diagram"><figcaption>Finite-state machine: GREEN → YELLOW → ALL-RED clearance → other direction.</figcaption></figure>
-    <p class="warn">⚠️ Educational simulation only - not certified road infrastructure control software.</p>
+    <p class="warn">Educational simulation only - not certified road infrastructure control software.</p>
   </section>
 
   <section id="ml">
-    <h2>🤖 Rule-Based AI versus Machine Learning</h2>
-    <p><strong>Rule-Based AI</strong> encodes human knowledge as explicit IF-THEN rules (like the grading
-    engine). <strong>Machine Learning</strong> fits a model to data (like IDSL’s clearly separated
-    scikit-learn demo, which never assigns real grades). IDSL compares them across definition,
-    knowledge representation, learning, interpretability, flexibility and maintenance - and explains
-    the three limitations of rule-based systems: <strong>(1)</strong> limited flexibility,
-    <strong>(2)</strong> difficult maintenance as rules grow, <strong>(3)</strong> no automatic learning.</p>
+    <h2>&#129302; Rule-Based AI versus Machine Learning</h2>
+    <p><strong>Rule-Based AI</strong> (symbolic / expert-system AI) represents knowledge as explicit
+    IF-THEN rules written by humans. An inference engine matches the current facts against the rules;
+    when a rule’s conditions are satisfied, its conclusion is asserted. The IDSL grading engine above
+    is exactly this: <em>IF 70 ≤ score ≤ 100 THEN grade = A</em>.</p>
+    <p><strong>Machine Learning</strong> represents knowledge implicitly in a model fitted to data.
+    Instead of hand-writing the mapping, the algorithm searches labelled examples for patterns and
+    generalises to new cases - see the live training demo below. IDSL never misrepresents its
+    IF-THEN grader as machine learning: the learned model is confined to this comparison and never
+    assigns a real grade in the Python application.</p>
+
+    <h3>Comparative table</h3>
+    <div class="scrollx"><table>
+      <tr><th>Dimension</th><th>Rule-Based AI</th><th>Machine Learning</th></tr>
+      <tr><td>Definition</td><td>Intelligence built from explicit IF-THEN rules written by humans.</td><td>Algorithms that learn patterns from data instead of being hand-programmed.</td></tr>
+      <tr><td>How decisions are produced</td><td>A rule engine matches facts against the rule base; the matching rule fires.</td><td>A trained model applies learned weights/structures to new inputs.</td></tr>
+      <tr><td>Knowledge representation</td><td>Symbolic rules (e.g. IF score ≥ 70 THEN grade = A).</td><td>Numeric parameters / trees / gradients learned from examples.</td></tr>
+      <tr><td>Source of knowledge</td><td>Domain experts encode what they know.</td><td>Historical labelled examples.</td></tr>
+      <tr><td>Handling new information</td><td>Weak: unseen cases need new hand-written rules.</td><td>Stronger: generalises to cases similar to training data.</td></tr>
+      <tr><td>Learning capability</td><td>None by itself - it does not improve with experience.</td><td>Core strength - performance improves with more/better data.</td></tr>
+      <tr><td>Interpretability</td><td>Very high: every decision can be traced to a specific rule.</td><td>Varies: decision trees are readable; deep models are largely opaque.</td></tr>
+      <tr><td>Flexibility</td><td>Low: brittle outside its rule coverage; conflicting rules are hard to resolve.</td><td>Higher within the data distribution; degrades on distribution shift.</td></tr>
+      <tr><td>Maintenance</td><td>Rules multiply and interact; updates ripple through the rule base.</td><td>Retrain on new data; monitor drift; needs data pipelines.</td></tr>
+      <tr><td>Data needed</td><td>No training data needed - needs expert knowledge.</td><td>Needs representative, labelled data; biased data gives a biased model.</td></tr>
+      <tr><td>Typical failure mode</td><td>Rule gaps/conflicts; silent failure on unhandled cases.</td><td>Overfitting, bias, poor performance on unseen distributions.</td></tr>
+      <tr><td>IDSL example</td><td>Grading engine: IF 70 ≤ score ≤ 100 THEN grade A.</td><td>Decision tree trained on past scores/attendance (demo below).</td></tr>
+    </table></div>
+
+    <h3>Worked examples</h3>
+    <div class="grid">
+      <div class="card"><h3>Rule-based example</h3><p>The grading lab above: a score of 72 matches the A-band rule, so grade A (Excellent) fires - transparently, with the rule printed.</p></div>
+      <div class="card"><h3>Machine-learning example</h3><p>The demo below trains a decision tree on 300 historical records. Nobody wrote “IF attendance &gt; X THEN …” - the splits are learned from the data.</p></div>
+    </div>
+
+    <h3>Three limitations of Rule-Based Intelligent Systems</h3>
+    <details open>
+      <summary>1. Limited flexibility (brittleness)</summary>
+      <p>A rule-based system only knows what its rules cover. When the real world produces a case that matches no rule - or several conflicting rules - the system cannot reason its way out; it simply fails or behaves unpredictably. There is no graded “common sense” fallback unless a human anticipates the case and writes another rule.</p>
+      <p><strong>Practical example:</strong> if IDSL’s grading policy only handled integer scores, a score of 69.5 would fall between the B (60-69) and A (70-100) bands. A human marker would round sensibly; a rigid rule set without a boundary rule would produce no grade at all.</p>
+      <p class="mitig"><strong>Mitigation in IDSL:</strong> keep the policy complete (no gaps), validate inputs, add explicit fallback handling, and escalate uncovered cases to a human.</p>
+    </details>
+    <details open>
+      <summary>2. Difficult maintenance as rules grow</summary>
+      <p>Rules interact. Changing one boundary can silently change the behaviour of rules that depend on it, create overlaps, or contradict another rule. As the rule base grows, understanding which rule fired - and why - requires tracing an ever-larger web of logic, so changes become slow, risky and regression-prone.</p>
+      <p><strong>Practical example:</strong> suppose a university changes its pass mark from 40 to 45 and adds a “borderline” band. Without central policy configuration, every IF-statement mentioning 40, 44 or 45 across the codebase must be found and updated consistently - an error-prone edit.</p>
+      <p class="mitig"><strong>Mitigation in IDSL:</strong> store boundaries in one validated configuration, keep rules small and named, and regression-test every policy change.</p>
+    </details>
+    <details open>
+      <summary>3. Lack of automatic learning and adaptation</summary>
+      <p>Rule-based systems do not learn from experience. If the environment changes - new score distributions, new traffic patterns, new exam formats - the rules remain frozen until a human updates them. Performance can drift away from reality with no self-correction.</p>
+      <p><strong>Practical example:</strong> if a cohort’s scores shift because a paper became easier, the fixed A-F boundaries still apply mechanically. A learning system could notice the distribution shift and flag that the boundaries may no longer discriminate performance as intended.</p>
+      <p class="mitig"><strong>Mitigation in IDSL:</strong> monitor outcomes, review the policy periodically, and - where appropriate - complement rules with a clearly separated ML component (never disguised as rules), as demonstrated below.</p>
+    </details>
+
+    <div class="lab" id="try-ml">
+      <h3>Interactive ML demo - train a decision tree in your browser</h3>
+      <p class="small">Synthetic historical records (score, attendance %, study hours) with outcomes
+      Distinction / Pass / Fail. A greedy decision tree (max depth 3) is <strong>learned from the data</strong>
+      by searching for the splits that best separate the classes - then compared with the rule-based grader.
+      Teaching demonstration only: it never assigns real grades.</p>
+      <div class="row">
+        <div class="field"><label for="mlN">Records</label><select id="mlN"><option>150</option><option selected>300</option><option>600</option></select></div>
+        <button class="btn" id="mlTrain" type="button">Train model</button>
+      </div>
+      <p class="statb" id="mlMetrics">Training…</p>
+      <h3>Rules the model learned from data</h3>
+      <pre class="tree" id="mlTree"></pre>
+      <p class="statb" id="mlImportance"></p>
+      <h3>Predict your own student</h3>
+      <div class="row">
+        <div class="field"><label for="pScore">Score</label><input id="pScore" type="number" value="68" min="0" max="100"></div>
+        <div class="field"><label for="pAtt">Attendance %</label><input id="pAtt" type="number" value="80" min="0" max="100"></div>
+        <div class="field"><label for="pStudy">Study hours/week</label><input id="pStudy" type="number" value="18" min="0" max="40"></div>
+        <button class="btn" id="mlPredict" type="button">Predict</button>
+      </div>
+      <div class="result info" id="mlResult"></div>
+    </div>
   </section>
 
   <section id="setup">
-    <h2>⚙️ Setup - IDE &amp; Five Python Libraries</h2>
+    <h2>&#9881;&#65039; Setup - IDE &amp; Five Python Libraries</h2>
     <div class="grid">
       <div class="card"><h3>Recommended IDE: Visual Studio Code</h3><p>Free, with Python/Pylance extensions, debugger, integrated terminal &amp; Git. Download: <a href="https://code.visualstudio.com/download">code.visualstudio.com/download</a></p></div>
       <div class="card"><h3>Five libraries (verified)</h3><p><strong>NumPy</strong> - class statistics · <strong>Pandas</strong> - CSV &amp; tables · <strong>Matplotlib</strong> - figures · <strong>Scikit-learn</strong> - ML demo · <strong>Seaborn</strong> - statistical charts</p></div>
@@ -115,57 +275,476 @@
   </section>
 
   <section id="run">
-    <h2>▶️ Run the Interactive App</h2>
-    <p>The full interactive application is a Python Streamlit app (run it locally in 2 minutes):</p>
-    <code>git clone https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory.git
+    <h2>&#9654;&#65039; Run the Full Interactive App</h2>
+    <p>The complete Python Streamlit application (same engines as these browser labs, plus persistence-ready CSV reports):</p>
+    <code class="cmd">git clone https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory.git
 cd Intelligent-Decision-Systems-Laboratory
 python -m venv .venv &amp;&amp; source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python scripts/verify_install.py     # verifies the five libraries
 streamlit run app/main.py            # interactive lab (8 pages)
-pytest -q                            # 65 tests</code>
-    <p>Or run the headless demo: <code style="display:inline;background:none;color:inherit;padding:0">python scripts/run_grading_demo.py</code></p>
+pytest -q                            # 71 tests</code>
+    <p>Or run the headless demo: <code class="inline">python scripts/run_grading_demo.py</code></p>
     <figure><img src="assets/figure_architecture.png" alt="System architecture diagram"><figcaption>Modular architecture: UI separated from engines; ML demo kept apart from grading.</figcaption></figure>
   </section>
 
   <section id="requirements">
-    <h2>✅ Lecturer’s Requirements - Compliance</h2>
-    <table>
+    <h2>&#9989; Lecturer’s Requirements - Compliance</h2>
+    <div class="scrollx"><table>
       <tr><th>Requirement</th><th>Where</th><th>Status</th></tr>
-      <tr><td>1. Recommend one IDE</td><td>VS Code - Setup section above</td><td class="ok">✔ Done</td></tr>
-      <tr><td>2. Install a Python IDE</td><td>Step-by-step in docs/INSTALLATION.md</td><td class="ok">✔ Done</td></tr>
-      <tr><td>3. Install five Python libraries</td><td>requirements.txt + verify_install.py</td><td class="ok">✔ Done</td></tr>
-      <tr><td>4. Grading system program</td><td>Grading module + app page</td><td class="ok">✔ Done</td></tr>
-      <tr><td>5. Traffic-light decision system</td><td>Decision rules + FSM simulator</td><td class="ok">✔ Done</td></tr>
-      <tr><td>6. Rule-Based AI vs Machine Learning</td><td>Education module + ML demo</td><td class="ok">✔ Done</td></tr>
-      <tr><td>7. Three limitations of Rule-Based AI</td><td>Education module (with mitigations)</td><td class="ok">✔ Done</td></tr>
-    </table>
-    <p style="margin-top:14px">📄 <a href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/blob/main/docs/IDSL_Practical_Report.docx">Download the CSE 437 practical report (.docx)</a> ·
-    ⬇️ <a href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/raw/refs/heads/main/IDSL.zip">Download IDSL.zip</a> ·
-    📚 <a href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/blob/main/README.md">Read the README</a></p>
+      <tr><td>1. Recommend one IDE</td><td>VS Code - Setup section above</td><td class="ok">Done</td></tr>
+      <tr><td>2. Install a Python IDE</td><td>Step-by-step in docs/INSTALLATION.md</td><td class="ok">Done</td></tr>
+      <tr><td>3. Install five Python libraries</td><td>requirements.txt + verify_install.py</td><td class="ok">Done</td></tr>
+      <tr><td>4. Grading system program</td><td>Interactive grading lab above + Python app</td><td class="ok">Done</td></tr>
+      <tr><td>5. Traffic-light decision system</td><td>Interactive simulator above + Python app</td><td class="ok">Done</td></tr>
+      <tr><td>6. Rule-Based AI vs Machine Learning</td><td>Full section + live ML demo above</td><td class="ok">Done</td></tr>
+      <tr><td>7. Three limitations of Rule-Based AI</td><td>Full section above (with mitigations)</td><td class="ok">Done</td></tr>
+    </table></div>
+    <p style="margin-top:14px"><a href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/blob/main/docs/IDSL_Practical_Report.docx">Download the CSE 437 practical report (.docx)</a> ·
+    <a href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/raw/refs/heads/main/IDSL.zip">Download IDSL.zip</a> ·
+    <a href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/blob/main/README.md">Read the README</a></p>
   </section>
 </main>
 
 <footer><div class="wrap">
   <p><strong>IDSL - Intelligent Decision Systems Laboratory</strong> · CSE 437 Practical Project · MIT License</p>
   <p>Submitted by KERIPE OLUFEMI BENUA (230591272) - Lagos State University, Ojo - CSE 437 - Lecturer: Dr Oloyede - December 21st, 2026</p>
-  <p>Static showcase site published with GitHub Pages. The interactive Streamlit application runs locally (see “Run the Interactive App”). Educational software only - the traffic simulator is not certified road control software.</p>
+  <p>Interactive website published with GitHub Pages - the grading, traffic and ML labs above run entirely in your browser. The full Python/Streamlit application runs locally (see “Run the Full Interactive App”). Educational software only - the traffic simulator is not certified road control software.</p>
 </div></footer>
 
 <script>
-  var states = [
-    {id:'l-g', action:'GO',                     colour:'#1E9E57'},
-    {id:'l-a', action:'PREPARE TO STOP',        colour:'#E8A100'},
-    {id:'l-r', action:'STOP',                   colour:'#D93A2B'}
-  ];
-  var i = 0;
-  document.getElementById('cycleBtn').addEventListener('click', function(){
-    states.forEach(function(s){ document.getElementById(s.id).classList.remove('on'); });
-    i = (i + 1) % states.length;
-    var s = states[i];
-    var el = document.getElementById(s.id); el.classList.add('on');
-    var a = document.getElementById('action'); a.textContent = s.action; a.style.color = s.colour;
+"use strict";
+/* ============ Pure logic (also loadable in Node for testing) ============ */
+var REMARKS = {A:"Excellent", B:"Very Good", C:"Good", D:"Fair", E:"Pass", F:"Fail"};
+
+function buildBands(bounds, remarks) {
+  /* bounds: {A:70,B:60,C:50,D:45,E:40} lower bounds; F always from 0 */
+  var order = ["F","E","D","C","B","A"];
+  var lows = {F:0, E:bounds.E, D:bounds.D, C:bounds.C, B:bounds.B, A:bounds.A};
+  var bands = [];
+  for (var i = 0; i < order.length; i++) {
+    var g = order[i];
+    var hi = (i === order.length - 1) ? 100 : lows[order[i + 1]] - 1;
+    bands.push({grade:g, min:lows[g], max:hi, remark:(remarks && remarks[g]) || REMARKS[g]});
+  }
+  return bands;
+}
+function validateBounds(bounds, passMark) {
+  var vals = [bounds.A, bounds.B, bounds.C, bounds.D, bounds.E];
+  for (var i = 0; i < vals.length; i++) {
+    if (typeof vals[i] !== "number" || !isFinite(vals[i]) || vals[i] < 1 || vals[i] > 100)
+      return "Each lower bound must be a number between 1 and 100.";
+    if (i > 0 && vals[i] >= vals[i - 1])
+      return "Bounds must strictly descend (A > B > C > D > E) so bands never overlap or leave gaps.";
+  }
+  if (typeof passMark !== "number" || passMark < 0 || passMark > 100)
+    return "Pass mark must be between 0 and 100.";
+  return null;
+}
+function gradeFromScore(score, bands, passMark) {
+  if (score === null || score === undefined || (typeof score === "string" && score.trim() === ""))
+    throw new Error("Score is missing (empty value).");
+  var s = Number(score);
+  if (!isFinite(s)) throw new Error("Score is not a number: " + score);
+  if (s < 0) throw new Error("Score cannot be negative: " + s);
+  if (s > 100) throw new Error("Score cannot exceed 100: " + s);
+  for (var i = 0; i < bands.length; i++) {
+    var b = bands[i];
+    if (s >= b.min && s <= b.max) {
+      var passed = s >= passMark;
+      return {
+        score:s, grade:b.grade, remark:b.remark, passed:passed,
+        rule:b.min + " <= score <= " + b.max + " -> " + b.grade,
+        boundary:b.min + "-" + b.max + " (" + b.grade + ")",
+        explanation:"Score " + s + " lies within the " + b.grade + " band (" + b.min + "-" + b.max +
+          "), so the rule '" + b.min + " <= score <= " + b.max + " -> " + b.grade + "' matches. Grade " +
+          b.grade + " (" + b.remark + ") assigned. This is a " + (passed ? "pass" : "fail") +
+          " because the pass mark is " + passMark + "."
+      };
+    }
+  }
+  throw new Error("No grade band covers score " + s + ".");
+}
+function classStats(students, bands, passMark) {
+  var graded = students.map(function(st){
+    var r = gradeFromScore(st.score, bands, passMark);
+    return {id:st.id, name:st.name, score:r.score, grade:r.grade, remark:r.remark, passed:r.passed};
   });
+  graded.sort(function(a,b){ return b.score - a.score; });
+  var rank = 0, prev = null;
+  graded.forEach(function(g, idx){
+    if (prev === null || g.score !== prev) { rank = idx + 1; prev = g.score; }
+    g.rank = rank;
+  });
+  var scores = graded.map(function(g){ return g.score; });
+  var n = scores.length;
+  var mean = n ? scores.reduce(function(a,b){return a+b;},0)/n : 0;
+  var sorted = scores.slice().sort(function(a,b){return a-b;});
+  var median = n ? (n % 2 ? sorted[(n-1)/2] : (sorted[n/2-1]+sorted[n/2])/2) : 0;
+  var sd = n > 1 ? Math.sqrt(scores.reduce(function(a,x){return a+(x-mean)*(x-mean);},0)/n) : 0;
+  var dist = {}; bands.forEach(function(b){ dist[b.grade]=0; });
+  var passes = 0;
+  graded.forEach(function(g){ dist[g.grade]++; if (g.passed) passes++; });
+  return {graded:graded, count:n, mean:mean, median:median, stdDev:sd,
+    min:n?Math.min.apply(null,scores):0, max:n?Math.max.apply(null,scores):0,
+    passCount:passes, failCount:n-passes, passRate:n?passes/n*100:0, dist:dist};
+}
+function decideSignal(signal) {
+  var map = {red:["STOP","The signal is red. Vehicles must stop before the stop line."],
+             yellow:["PREPARE TO STOP","The signal is yellow (amber). Vehicles should prepare to stop unless already crossing."],
+             green:["GO","The signal is green. Vehicles may proceed with caution."]};
+  if (typeof signal !== "string" || signal.trim() === "")
+    return {action:"INVALID STATE", valid:false, explanation:"Invalid signal input (empty): expected 'red', 'yellow' or 'green'."};
+  var k = signal.trim().toLowerCase(); if (k === "amber") k = "yellow";
+  if (map[k]) return {action:map[k][0], valid:true, explanation:map[k][1]};
+  return {action:"INVALID STATE", valid:false, explanation:"Invalid signal state '" + signal + "': expected 'red', 'yellow' or 'green'."};
+}
+/* ---- Traffic FSM (mirrors app/traffic/simulator.py) ---- */
+function createSim(cfg) {
+  var sim = {cfg:{green:cfg.green, yellow:cfg.yellow, clearance:cfg.clearance},
+    active:"NS", phase:"GREEN", elapsed:0, paused:false, mode:"AUTO",
+    ped:false, pedServed:0, emergency:false, fault:false, cycles:0, history:[]};
+  simLog(sim, "Simulator initialised: NS GREEN (" + cfg.green + "s).");
+  return sim;
+}
+function simLog(sim, msg) { sim.history.push(msg); if (sim.history.length > 80) sim.history.shift(); }
+function simDuration(sim) { return sim.phase==="GREEN" ? sim.cfg.green : sim.phase==="YELLOW" ? sim.cfg.yellow : sim.cfg.clearance; }
+function simAdvance(sim) {
+  sim.elapsed = 0;
+  if (sim.phase === "GREEN") { sim.phase = "YELLOW"; simLog(sim, sim.active + " GREEN -> YELLOW."); }
+  else if (sim.phase === "YELLOW") { sim.phase = "ALL_RED"; simLog(sim, sim.active + " YELLOW -> ALL-RED clearance (all stopped)."); }
+  else {
+    sim.active = (sim.active === "NS") ? "EW" : "NS";
+    sim.phase = "GREEN"; sim.cycles++;
+    var extra = "";
+    if (sim.ped) { sim.ped = false; sim.pedServed++; extra = " Pedestrian crossing served during clearance."; }
+    simLog(sim, "Phase swap: " + sim.active + " GREEN. Cycle #" + sim.cycles + "." + extra);
+  }
+}
+function simTick(sim, seconds) {
+  if (seconds < 0) throw new Error("seconds must be >= 0");
+  if (sim.paused || sim.mode === "MANUAL" || sim.emergency || sim.fault) return;
+  var rem = seconds;
+  while (rem > 1e-9) {
+    var step = Math.min(rem, simDuration(sim) - sim.elapsed);
+    sim.elapsed += step; rem -= step;
+    if (sim.elapsed >= simDuration(sim)) simAdvance(sim);
+  }
+}
+function simSignals(sim) {
+  if (sim.fault) return {NS:"FLASHING", EW:"FLASHING"};
+  if (sim.emergency || sim.phase === "ALL_RED") return {NS:"RED", EW:"RED"};
+  var other = sim.active === "NS" ? "EW" : "NS";
+  var out = {}; out[sim.active] = sim.phase; out[other] = "RED"; return out;
+}
+function simAction(lamp) {
+  return {GREEN:"GO", YELLOW:"PREPARE TO STOP", RED:"STOP", FLASHING:"PROCEED WITH CAUTION (fault)"}[lamp] || "STOP";
+}
+function simSafe(sim) {
+  var s = simSignals(sim);
+  var moving = [s.NS, s.EW].filter(function(l){ return l==="GREEN" || l==="YELLOW"; });
+  return moving.length <= 1;
+}
+/* ---- Machine learning: real decision-tree training in the browser ---- */
+function mulberry32(seed) {
+  return function() {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function gauss(rng) {
+  var u = 0, v = 0;
+  while (u === 0) u = rng();
+  while (v === 0) v = rng();
+  return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+}
+function clip(x, lo, hi) { return Math.max(lo, Math.min(hi, x)); }
+function generateHistory(n, seed) {
+  var rng = mulberry32(seed), rows = [];
+  for (var i = 0; i < n; i++) {
+    var score = Math.floor(rng() * 101);
+    var att = Math.round(clip(score * 0.4 + 45 + gauss(rng) * 15, 0, 100) * 10) / 10;
+    var study = Math.round(clip(score * 0.15 + 12 + gauss(rng) * 5, 0, 40) * 10) / 10;
+    var s = 0.6 * score + 0.3 * att + 0.5 * study;
+    rows.push({score:score, attendance_pct:att, study_hours:study,
+               outcome: s >= 68 ? "Distinction" : (s >= 38 ? "Pass" : "Fail")});
+  }
+  return rows;
+}
+var FEATURES = ["score", "attendance_pct", "study_hours"];
+function gini(rows) {
+  if (!rows.length) return 0;
+  var counts = {};
+  rows.forEach(function(r){ counts[r.outcome] = (counts[r.outcome] || 0) + 1; });
+  var g = 1;
+  Object.keys(counts).forEach(function(k){ var p = counts[k] / rows.length; g -= p * p; });
+  return g;
+}
+function majority(rows) {
+  var counts = {}, best = null, bestN = -1;
+  rows.forEach(function(r){ counts[r.outcome] = (counts[r.outcome] || 0) + 1; });
+  Object.keys(counts).forEach(function(k){ if (counts[k] > bestN) { bestN = counts[k]; best = k; } });
+  return best;
+}
+function bestSplit(rows) {
+  var base = gini(rows), best = null;
+  FEATURES.forEach(function(f){
+    var vals = rows.map(function(r){ return r[f]; }).sort(function(a,b){return a-b;});
+    var tried = {};
+    for (var i = 1; i < vals.length; i++) {
+      var t = (vals[i-1] + vals[i]) / 2, key = f + "@" + t;
+      if (tried[key]) continue; tried[key] = true;
+      var left = [], right = [];
+      rows.forEach(function(r){ (r[f] <= t ? left : right).push(r); });
+      if (!left.length || !right.length) continue;
+      var gain = base - (left.length * gini(left) + right.length * gini(right)) / rows.length;
+      if (!best || gain > best.gain) best = {feature:f, threshold:t, gain:gain, left:left, right:right};
+    }
+  });
+  return best;
+}
+function buildTree(rows, depth, gains) {
+  var label = majority(rows);
+  if (depth >= 3 || rows.length < 10 || gini(rows) === 0) return {leaf:true, label:label, n:rows.length};
+  var split = bestSplit(rows);
+  if (!split || split.gain <= 0.001) return {leaf:true, label:label, n:rows.length};
+  gains[split.feature] = (gains[split.feature] || 0) + split.gain * rows.length;
+  return {leaf:false, feature:split.feature, threshold:Math.round(split.threshold*10)/10, gain:split.gain,
+          left:buildTree(split.left, depth+1, gains), right:buildTree(split.right, depth+1, gains), n:rows.length};
+}
+function predictTree(node, row) {
+  while (!node.leaf) node = (row[node.feature] <= node.threshold) ? node.left : node.right;
+  return node.label;
+}
+function treeToText(node, indent) {
+  indent = indent || "";
+  if (node.leaf) return indent + "-> " + node.label + " (n=" + node.n + ")";
+  return indent + "IF " + node.feature + " <= " + node.threshold + ":\n" +
+         treeToText(node.left, indent + "  ") + "\n" + indent + "ELSE:\n" + treeToText(node.right, indent + "  ");
+}
+function ruleLabelForScore(score, bands) {
+  var g = gradeFromScore(score, bands, 40).grade;
+  return g === "A" ? "Distinction" : (g === "F" ? "Fail" : "Pass");
+}
+function trainDemo(n, seed) {
+  var rows = generateHistory(n, seed), gains = {};
+  var tree = buildTree(rows, 0, gains);
+  var correct = 0, agree = 0;
+  var bands = buildBands({A:70,B:60,C:50,D:45,E:40});
+  rows.forEach(function(r){
+    var p = predictTree(tree, r);
+    if (p === r.outcome) correct++;
+    if (p === ruleLabelForScore(r.score, bands)) agree++;
+  });
+  var totalGain = Object.keys(gains).reduce(function(a,k){return a+gains[k];},0) || 1;
+  var importance = {};
+  FEATURES.forEach(function(f){ importance[f] = Math.round((gains[f]||0)/totalGain*1000)/1000; });
+  return {rows:rows, tree:tree, accuracy:correct/rows.length*100,
+          agreement:agree/rows.length*100, importance:importance};
+}
+
+/* ============ Browser UI ============ */
+if (typeof document !== "undefined") {
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+
+  /* ---- Grading lab ---- */
+  var bands = buildBands({A:70,B:60,C:50,D:45,E:40}), passMark = 40;
+  var students = [];
+  function renderPolicy() {
+    var tb = document.querySelector("#policyTable tbody"); tb.innerHTML = "";
+    bands.slice().reverse().forEach(function(b){
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td><strong>" + b.grade + "</strong></td><td>" + b.min + "-" + b.max + "</td><td>" + esc(b.remark) + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+  function showResult(el, html, kind) { el.className = "result show " + kind; el.innerHTML = html; }
+  function doQuickGrade() {
+    var name = $("qName").value.trim();
+    try {
+      var r = gradeFromScore($("qScore").value, bands, passMark);
+      showResult($("gradeResult"),
+        "<strong>Grade " + r.grade + " - " + esc(r.remark) + "</strong> · score " + r.score +
+        (name ? " · " + esc(name) : "") + " · " + (r.passed ? "PASS" : "FAIL") +
+        "<br><strong>Rule evaluated:</strong> <code class=\"inline\">" + esc(r.rule) + "</code>" +
+        "<br><strong>Boundary:</strong> " + r.boundary +
+        "<br><strong>Why:</strong> " + esc(r.explanation), r.passed ? "ok" : "bad");
+    } catch (e) { showResult($("gradeResult"), "<strong>Invalid input:</strong> " + esc(e.message), "bad"); }
+  }
+  $("gradeBtn").addEventListener("click", doQuickGrade);
+  $("qScore").addEventListener("input", function(){ $("qRange").value = $("qScore").value; });
+  $("qRange").addEventListener("input", function(){ $("qScore").value = $("qRange").value; });
+  $("qScore").addEventListener("keydown", function(e){ if (e.key === "Enter") doQuickGrade(); });
+  function applyPolicyFromInputs() {
+    var bounds = {A:Number($("bA").value), B:Number($("bB").value), C:Number($("bC").value),
+                  D:Number($("bD").value), E:Number($("bE").value)};
+    var pm = Number($("bPass").value);
+    var err = validateBounds(bounds, pm);
+    if (err) { showResult($("policyMsg"), "<strong>Policy rejected:</strong> " + esc(err), "bad"); return; }
+    bands = buildBands(bounds); passMark = pm; renderPolicy(); renderClass();
+    showResult($("policyMsg"), "<strong>Policy applied and validated</strong> (0-100 fully covered, pass mark " + pm + "). Existing students were re-graded.", "info");
+  }
+  $("policyBtn").addEventListener("click", applyPolicyFromInputs);
+  $("policyReset").addEventListener("click", function(){
+    $("bA").value=70; $("bB").value=60; $("bC").value=50; $("bD").value=45; $("bE").value=40; $("bPass").value=40;
+    applyPolicyFromInputs();
+  });
+  function renderClass() {
+    var tb = document.querySelector("#classTable tbody"); tb.innerHTML = "";
+    if (!students.length) {
+      $("classStats").textContent = "No students yet - add one above or load the sample class.";
+      return;
+    }
+    var stats = classStats(students, bands, passMark);
+    var q = $("searchBox").value.trim().toLowerCase(), gf = $("gradeFilter").value;
+    stats.graded.forEach(function(g){
+      if (q && (g.name.toLowerCase().indexOf(q) < 0 && g.id.toLowerCase().indexOf(q) < 0)) return;
+      if (gf && g.grade !== gf) return;
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + esc(g.id) + "</td><td>" + esc(g.name) + "</td><td>" + g.score + "</td>" +
+        "<td><strong>" + g.grade + "</strong></td><td>" + esc(g.remark) + "</td><td>" +
+        (g.passed ? "Pass" : "Fail") + "</td><td>#" + g.rank + "</td>" +
+        "<td><button class=\"btn btn-sm btn-plain\" data-del=\"" + esc(g.id) + "\">Remove</button></td>";
+      tb.appendChild(tr);
+    });
+    var dist = Object.keys(stats.dist).map(function(k){ return k + ": " + stats.dist[k]; }).join(" · ");
+    $("classStats").textContent = "Students: " + stats.count + " · Average: " + stats.mean.toFixed(1) +
+      " · Median: " + stats.median + " · Std dev: " + stats.stdDev.toFixed(1) +
+      " · Highest: " + stats.max + " · Lowest: " + stats.min +
+      " · Pass: " + stats.passCount + " · Fail: " + stats.failCount + " · Pass rate: " + stats.passRate.toFixed(1) + "% · Grades - " + dist;
+  }
+  $("classTable").addEventListener("click", function(e){
+    var id = e.target.getAttribute && e.target.getAttribute("data-del");
+    if (id) { students = students.filter(function(s){ return s.id !== id; }); renderClass(); }
+  });
+  $("addBtn").addEventListener("click", function(){
+    var id = $("cId").value.trim(), name = $("cName").value.trim(), score = Number($("cScore").value);
+    if (!id || !name) { showResult($("classMsg"), "<strong>Student ID and name are required.</strong>", "bad"); return; }
+    if (students.some(function(s){ return s.id === id; })) { showResult($("classMsg"), "<strong>Duplicate student ID '" + esc(id) + "' - not added.</strong>", "bad"); return; }
+    try { gradeFromScore(score, bands, passMark); }
+    catch (e) { showResult($("classMsg"), "<strong>Invalid score:</strong> " + esc(e.message), "bad"); return; }
+    students.push({id:id, name:name, score:score});
+    showResult($("classMsg"), "Added <strong>" + esc(name) + "</strong> (" + esc(id) + ").", "info");
+    renderClass();
+  });
+  $("sampleBtn").addEventListener("click", function(){
+    var raw = [["IDSL001","Adaeze Okafor",87],["IDSL002","Bola Adeyemi",72],["IDSL003","Chidi Nwosu",65],
+      ["IDSL004","Damilola Bello",71],["IDSL005","Emeka Eze",58],["IDSL006","Funke Adebayo",52],
+      ["IDSL007","Garba Musa",47],["IDSL008","Halima Sule",44],["IDSL009","Ibrahim Yusuf",39],
+      ["IDSL010","Joke Alabi",33],["IDSL011","Kelechi Obi",91],["IDSL012","Lara Mensah",60],
+      ["IDSL013","Musa Danladi",49],["IDSL014","Ngozi Udeh",78],["IDSL015","Olumide Ajayi",25]];
+    students = raw.map(function(r){ return {id:r[0], name:r[1], score:r[2]}; });
+    showResult($("classMsg"), "Loaded the <strong>15-student sample class</strong>.", "info");
+    renderClass();
+  });
+  $("clearBtn").addEventListener("click", function(){ students = []; renderClass(); });
+  $("searchBox").addEventListener("input", renderClass);
+  $("gradeFilter").addEventListener("change", renderClass);
+  $("csvBtn").addEventListener("click", function(){
+    if (!students.length) { showResult($("classMsg"), "<strong>Nothing to download yet - add students first.</strong>", "bad"); return; }
+    var stats = classStats(students, bands, passMark);
+    var lines = ["student_id,name,course,score,grade,remark,passed,rank"];
+    stats.graded.forEach(function(g){
+      lines.push([g.id, '"' + g.name.replace(/"/g,'""') + '"', "CSE 437", g.score, g.grade, g.remark, g.passed ? "Pass" : "Fail", g.rank].join(","));
+    });
+    var blob = new Blob([lines.join("\n")], {type:"text/csv"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "idsl_class_report.csv"; a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  renderPolicy();
+
+  /* ---- Traffic lab ---- */
+  var sim = createSim({green:Number($("tGreen").value), yellow:Number($("tYellow").value), clearance:Number($("tClear").value)});
+  function lampOn(prefix, lamp) {
+    ["r","a","g"].forEach(function(k){ $(prefix + "-" + k).classList.remove("on"); });
+    var map = {RED:"r", YELLOW:"a", GREEN:"g", FLASHING:"a"};
+    if (map[lamp]) $(prefix + "-" + map[lamp]).classList.add("on");
+  }
+  function renderSim() {
+    var sig = simSignals(sim);
+    lampOn("ns", sig.NS); lampOn("ew", sig.EW);
+    $("nsAction").textContent = simAction(sig.NS);
+    $("ewAction").textContent = simAction(sig.EW);
+    var state = sim.fault ? "FLASHING (fault)" : (sim.emergency ? "EMERGENCY HOLD" : sim.phase);
+    var cd = (sim.fault || sim.emergency) ? 0 : Math.max(0, Math.ceil(simDuration(sim) - sim.elapsed));
+    var next = sim.fault ? "operator action required" : sim.emergency ? "held all-red" :
+      sim.phase === "GREEN" ? "YELLOW soon" : sim.phase === "YELLOW" ? "ALL-RED clearance" : "other direction GREEN";
+    $("tStatus").textContent = "State: " + state + " · Active: " + sim.active +
+      " · Mode: " + sim.mode + (sim.paused ? " (paused)" : "") + " · Countdown: " + cd + "s · Next: " + next +
+      " · Pedestrian: " + (sim.ped ? "REQUESTED" : "none") + " (served: " + sim.pedServed + ")" +
+      " · Cycles: " + sim.cycles + " · Safety (never both GO): " + (simSafe(sim) ? "HELD" : "VIOLATED");
+    $("tHistory").innerHTML = sim.history.slice(-30).map(function(h){ return "<div>" + esc(h) + "</div>"; }).join("");
+    $("tHistory").scrollTop = $("tHistory").scrollHeight;
+    $("tPlay").textContent = sim.paused ? "Resume" : "Pause";
+  }
+  function freshSim() {
+    sim = createSim({green:Number($("tGreen").value) || 6, yellow:Number($("tYellow").value) || 2, clearance:Number($("tClear").value) || 2});
+    sim.mode = $("tMode").value; renderSim();
+  }
+  $("tApply").addEventListener("click", freshSim);
+  $("tReset").addEventListener("click", freshSim);
+  $("tMode").addEventListener("change", function(){ sim.mode = $("tMode").value; simLog(sim, "Mode set to " + sim.mode + "."); renderSim(); });
+  $("tPlay").addEventListener("click", function(){ sim.paused = !sim.paused; simLog(sim, sim.paused ? "Paused by operator." : "Resumed."); renderSim(); });
+  $("tStep1").addEventListener("click", function(){ simTick(sim, 1); renderSim(); });
+  $("tStep5").addEventListener("click", function(){ simTick(sim, 5); renderSim(); });
+  $("tManual").addEventListener("click", function(){
+    if (sim.mode !== "MANUAL") { simLog(sim, "Manual advance ignored: mode is AUTO."); }
+    else if (sim.emergency || sim.fault) { simLog(sim, "Manual advance blocked: safe hold active."); }
+    else simAdvance(sim);
+    renderSim();
+  });
+  $("tPed").addEventListener("click", function(){ if (!sim.ped) { sim.ped = true; simLog(sim, "Pedestrian crossing REQUESTED."); } renderSim(); });
+  $("tEmerg").addEventListener("click", function(){ sim.emergency = true; sim.ped = false; simLog(sim, "EMERGENCY MODE: all directions held at RED."); renderSim(); });
+  $("tEmergClear").addEventListener("click", function(){ if (!sim.fault) { sim.emergency = false; sim.phase = "ALL_RED"; sim.elapsed = 0; simLog(sim, "Emergency cleared: ALL-RED clearance."); } renderSim(); });
+  $("tFault").addEventListener("click", function(){ sim.fault = true; sim.emergency = false; simLog(sim, "FAULT: flashing amber safe state."); renderSim(); });
+  $("tFaultClear").addEventListener("click", function(){ sim.fault = false; sim.phase = "ALL_RED"; sim.elapsed = 0; simLog(sim, "Fault cleared: ALL-RED clearance."); renderSim(); });
+  $("tDecide").addEventListener("click", function(){
+    var d = decideSignal($("tInvalid").value);
+    var out = $("tDecideOut");
+    out.textContent = d.action + " - " + d.explanation;
+    out.style.color = d.valid ? "#1E9E57" : "#D93A2B";
+  });
+  setInterval(function(){ if (!sim.paused && sim.mode === "AUTO") { simTick(sim, 1); renderSim(); } }, 1000);
+  renderSim();
+
+  /* ---- ML lab ---- */
+  var mlModel = null;
+  function trainAndShow() {
+    var n = Number($("mlN").value);
+    mlModel = trainDemo(n, 42);
+    $("mlMetrics").textContent = "Records: " + n + " · Train accuracy: " + mlModel.accuracy.toFixed(1) +
+      "% · Agreement with rule-based grader: " + mlModel.agreement.toFixed(1) + "%";
+    $("mlTree").textContent = treeToText(mlModel.tree);
+    $("mlImportance").textContent = "Feature importance (learned from data): " +
+      FEATURES.map(function(f){ return f + " = " + mlModel.importance[f].toFixed(3); }).join(" · ");
+  }
+  $("mlTrain").addEventListener("click", trainAndShow);
+  $("mlPredict").addEventListener("click", function(){
+    if (!mlModel) trainAndShow();
+    var row = {score:Number($("pScore").value), attendance_pct:Number($("pAtt").value), study_hours:Number($("pStudy").value)};
+    var pred = predictTree(mlModel.tree, row);
+    var rule;
+    try { var r = gradeFromScore(row.score, bands, passMark); rule = "Grade " + r.grade + " (" + r.remark + ") -> " + (r.grade === "A" ? "Distinction" : (r.grade === "F" ? "Fail" : "Pass")); }
+    catch (e) { rule = "invalid score"; }
+    showResult($("mlResult"),
+      "<strong>ML model prediction:</strong> " + esc(pred) +
+      "<br><strong>Rule-based grader says:</strong> " + esc(rule) +
+      "<br><span class=\"small\">The learned tree and the hand-written rules are different knowledge sources - compare them above.</span>", "info");
+  });
+  trainAndShow();
+  doQuickGrade();
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {buildBands:buildBands, validateBounds:validateBounds, gradeFromScore:gradeFromScore,
+    classStats:classStats, decideSignal:decideSignal, createSim:createSim, simTick:simTick,
+    simSignals:simSignals, simSafe:simSafe, simLog:simLog, generateHistory:generateHistory,
+    trainDemo:trainDemo, predictTree:predictTree, ruleLabelForScore:ruleLabelForScore};
+}
 </script>
 </body>
 </html>
