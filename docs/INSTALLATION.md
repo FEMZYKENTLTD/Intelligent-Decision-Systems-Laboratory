@@ -1,4 +1,4 @@
-# Installation Guide — IDSL (CSE 437)
+# Installation Guide - IDSL (CSE 437)
 
 ## 1. Recommended IDE: Visual Studio Code
 

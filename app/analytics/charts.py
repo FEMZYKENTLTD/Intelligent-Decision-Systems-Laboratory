@@ -33,7 +33,7 @@ def save_static_charts(distribution: dict[str, int], scores: list[float], out_pr
     paths = {}
     fig, ax = plt.subplots(figsize=(7, 4.2))
     ax.bar(list(distribution.keys()), list(distribution.values()), color="#2E86AB", edgecolor="white")
-    ax.set_xlabel("Grade"); ax.set_ylabel("Number of students"); ax.set_title("IDSL — Grade Distribution")
+    ax.set_xlabel("Grade"); ax.set_ylabel("Number of students"); ax.set_title("IDSL - Grade Distribution")
     for i, v in enumerate(distribution.values()):
         ax.text(i, v + 0.05, str(v), ha="center", va="bottom")
     fig.tight_layout(); p = f"{out_prefix}_grade_distribution.png"; fig.savefig(p, dpi=200); plt.close(fig); paths["distribution"] = p
@@ -41,6 +41,6 @@ def save_static_charts(distribution: dict[str, int], scores: list[float], out_pr
     fig, ax = plt.subplots(figsize=(7, 4.2))
     sns.histplot(scores, bins=10, color="#2E86AB", edgecolor="white", ax=ax)
     ax.axvline(40, color="crimson", linestyle="--", label="Pass mark (40)")
-    ax.set_xlabel("Score"); ax.set_ylabel("Students"); ax.set_title("IDSL — Score Distribution"); ax.legend()
+    ax.set_xlabel("Score"); ax.set_ylabel("Students"); ax.set_title("IDSL - Score Distribution"); ax.legend()
     fig.tight_layout(); p = f"{out_prefix}_score_histogram.png"; fig.savefig(p, dpi=200); plt.close(fig); paths["histogram"] = p
     return paths

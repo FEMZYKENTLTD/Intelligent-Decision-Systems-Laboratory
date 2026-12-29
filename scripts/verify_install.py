@@ -13,6 +13,6 @@ for name in MODULES:
         print(f"FAIL  {name:12s} {exc}")
 print(f"\nPython {sys.version.split()[0]}")
 if failed:
-    print("Missing:", ", ".join(failed), "— run: pip install -r requirements.txt")
+    print("Missing:", ", ".join(failed), "- run: pip install -r requirements.txt")
     raise SystemExit(1)
 print("All libraries verified successfully.")

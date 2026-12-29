@@ -56,7 +56,7 @@ def import_csv(text: str) -> tuple[list[StudentRecord], list[str]]:
             errors.append(f"Line {line}: student_id and name are both required (got id={sid!r}, name={name!r}).")
             continue
         if sid in seen:
-            errors.append(f"Line {line}: duplicate student_id '{sid}' — first occurrence kept, this row skipped.")
+            errors.append(f"Line {line}: duplicate student_id '{sid}' - first occurrence kept, this row skipped.")
             continue
         try:
             score = validate_score(raw_score)

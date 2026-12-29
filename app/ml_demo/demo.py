@@ -1,4 +1,4 @@
-"""OPTIONAL machine-learning comparison demo — deliberately separate
+"""OPTIONAL machine-learning comparison demo - deliberately separate
 from the rule-based grading engine.
 
 A scikit-learn DecisionTree is trained on synthetic *historical* student

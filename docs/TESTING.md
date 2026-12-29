@@ -1,4 +1,4 @@
-# Testing — IDSL
+# Testing - IDSL
 
 Tool: **pytest**. Run: `pytest -q` (65 tests, all passing at delivery).
 

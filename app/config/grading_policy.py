@@ -1,6 +1,6 @@
 """Configurable grading policy for IDSL.
 
-The grading boundaries live here — and only here — so an institution can
+The grading boundaries live here - and only here - so an institution can
 change them (in code, in the Streamlit *Grading Policy* editor, or via JSON)
 without touching the grading engine.
 
@@ -54,7 +54,7 @@ class GradingPolicy:
 
     # ------------------------------------------------------------------ #
     def validate(self) -> None:
-        """Ensure bands are valid, sorted, contiguous and cover 0–100."""
+        """Ensure bands are valid, sorted, contiguous and cover 0-100."""
         if not self.bands:
             raise GradingPolicyError("Grading policy must contain at least one band.")
         grades = [b.grade.strip() for b in self.bands]
@@ -68,7 +68,7 @@ class GradingPolicy:
                     f"Band {b.grade}: min_score ({b.min_score}) > max_score ({b.max_score}).")
             if b.min_score < 0 or b.max_score > 100:
                 raise GradingPolicyError(
-                    f"Band {b.grade}: scores must lie within 0–100.")
+                    f"Band {b.grade}: scores must lie within 0-100.")
         ordered = sorted(self.bands, key=lambda b: b.min_score)
         if ordered[0].min_score != 0:
             raise GradingPolicyError(
@@ -116,7 +116,7 @@ class GradingPolicy:
     def from_bounds(cls, bounds: list[tuple[str, float, str]], pass_grade_min: float = 40.0) -> "GradingPolicy":
         """Build from [(grade, lower_bound, remark), ...] descending thresholds.
 
-        Example: [('A',70,...),('B',60,...),('F',0,...)] — the top band ends
+        Example: [('A',70,...),('B',60,...),('F',0,...)] - the top band ends
         at 100 and each lower band ends one point below the next threshold
         for integer scales.
         """
