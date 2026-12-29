@@ -128,7 +128,7 @@ app/
   ml_demo/           Separated scikit-learn comparison demo
   analytics/         Plotly + Matplotlib/Seaborn charts
   education/         Rule-Based vs ML content
-tests/               Unit + integration tests (65 tests)
+tests/               Unit + integration tests (71 tests)
 docs/                Installation, architecture, user guide, report (DOCX)
 assets/screenshots/  Demonstration figures
 scripts/             verify_install.py · run_grading_demo.py · generate_figures.py · generate_report.py
@@ -138,7 +138,7 @@ requirements.txt · pyproject.toml · README.md · LICENSE
 ## Testing
 
 ```bash
-pytest -q            # 65 tests: grading boundaries & invalid input, policy
+pytest -q            # 71 tests: grading boundaries & invalid input, policy
                      # validation, CSV round-trip & duplicates, FSM safety
                      # invariant over 500-tick runs, pedestrian/emergency/
                      # fault/manual behaviour, ML demo, library imports
