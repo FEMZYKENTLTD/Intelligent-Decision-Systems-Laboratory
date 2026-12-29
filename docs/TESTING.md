@@ -1,6 +1,6 @@
 # Testing - IDSL
 
-Tool: **pytest**. Run: `pytest -q` (71 tests, all passing at delivery).
+Tool: **pytest**. Run: `pytest -q` (72 tests, all passing at delivery).
 
 | Area | Coverage |
 |---|---|

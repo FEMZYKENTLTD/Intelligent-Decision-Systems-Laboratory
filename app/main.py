@@ -145,17 +145,22 @@ def page_grading():
     c1, c2 = st.columns(2)
     with c1:
         with st.form("add_student"):
-            sid = st.text_input("Student ID", "IDSL016")
+            sid = st.text_input("Student ID", "IDSL016", help="Required format: IDSL001 - uppercase letters followed by exactly three digits. IDSL01 will be rejected.")
             name = st.text_input("Student name", "New Student")
             score = st.number_input("Score (0-100)", 0.0, 100.0, 50.0)
             if st.form_submit_button("Add student"):
-                if any(s.student_id == sid for s in st.session_state.students):
+                if any(s.student_id == sid.strip() for s in st.session_state.students):
                     st.error(f"Duplicate student_id '{sid}' - not added.")
                 elif not sid.strip() or not name.strip():
                     st.error("Student ID and name are required.")
                 else:
-                    st.session_state.students.append(StudentRecord(sid.strip(), name.strip(), float(score)))
-                    st.success(f"Added {name}."); st.rerun()
+                    try:
+                        record = StudentRecord(sid.strip(), name.strip(), float(score))
+                    except ValueError as exc:
+                        st.error(str(exc))
+                    else:
+                        st.session_state.students.append(record)
+                        st.success(f"Added {name}."); st.rerun()
     with c2:
         if st.button("Load 15-student sample class"):
             st.session_state.students = list(SAMPLE_STUDENTS); st.rerun()

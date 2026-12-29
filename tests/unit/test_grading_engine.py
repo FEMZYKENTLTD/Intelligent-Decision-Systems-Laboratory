@@ -38,10 +38,10 @@ def test_explanation_is_complete(engine):
 
 
 def test_multiple_records_and_ranking(engine):
-    recs = [StudentRecord("S1", "Ada", 80), StudentRecord("S2", "Bola", 80), StudentRecord("S3", "Chidi", 50)]
+    recs = [StudentRecord("IDSL001", "Ada", 80), StudentRecord("IDSL002", "Bola", 80), StudentRecord("IDSL003", "Chidi", 50)]
     graded = engine.grade_many(recs)
     ranks = {g.student_id: g.rank for g in graded}
-    assert ranks == {"S1": 1, "S2": 1, "S3": 3}  # competition ranking
+    assert ranks == {"IDSL001": 1, "IDSL002": 1, "IDSL003": 3}  # competition ranking
 
 
 def test_custom_boundaries():
@@ -68,3 +68,13 @@ def test_policy_validation_rejects_gaps_and_overlaps():
 def test_default_policy_valid():
     pol = default_policy()
     assert [b.grade for b in pol.bands] == ["F", "E", "D", "C", "B", "A"]  # sorted ascending
+
+
+def test_student_id_format_is_enforced():
+    # Correct format: uppercase letters + exactly three digits (IDSL001).
+    assert StudentRecord("IDSL001", "Ada", 80).student_id == "IDSL001"
+    assert StudentRecord("IDSL015", "Bola", 80).student_id == "IDSL015"
+    # IDSL01 (two digits) and every other malformed ID must be rejected.
+    for bad in ["IDSL01", "IDSL0001", "IDSL1", "idsl001", "Idsl001", "S1", "IDSL 001", "IDSL-001", "", "001"]:
+        with pytest.raises(ValueError):
+            StudentRecord(bad, "Ada", 80)
