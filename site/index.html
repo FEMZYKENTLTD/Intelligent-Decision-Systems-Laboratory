@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDSL — Intelligent Decision Systems Laboratory (CSE 437)</title>
+<meta name="description" content="An interactive Python laboratory for explainable Rule-Based AI, intelligent academic grading and interactive traffic-light decision simulation.">
+<style>
+  :root{--navy:#0B2C4A;--blue:#14608C;--sky:#2E86AB;--ink:#16222E;--muted:#5A6B7B;--bg:#F4F8FB;--card:#fff;--green:#1E9E57;--amber:#E8A100;--red:#D93A2B}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--blue)} .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:56px 0 44px}
+  header h1{font-size:2.2rem;margin:0 0 8px;line-height:1.2} header p{color:#D9EEF9;max-width:760px;margin:0}
+  .badges{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:4px 12px;font-size:.82rem}
+  .cta{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:700;text-decoration:none}
+  .btn-primary{background:#fff;color:var(--navy)} .btn-ghost{border:1.5px solid #fff;color:#fff}
+  nav{background:var(--navy);padding:10px 0;position:sticky;top:0;z-index:5}
+  nav .wrap{display:flex;gap:18px;flex-wrap:wrap} nav a{color:#D9EEF9;text-decoration:none;font-size:.92rem} nav a:hover{color:#fff}
+  section{padding:38px 0 6px} h2{font-size:1.55rem;margin:0 0 12px;color:var(--navy)} h3{color:var(--blue);margin:20px 0 6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+  .card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(11,44,74,.08)}
+  .card h3{margin-top:0;font-size:1.12rem} .card p{color:var(--muted);margin:0}
+  figure{margin:14px 0} figure img{width:100%;border-radius:12px;box-shadow:0 2px 12px rgba(11,44,74,.12);background:#fff}
+  figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:6px}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(11,44,74,.08)}
+  th,td{padding:10px 14px;text-align:left;font-size:.94rem} th{background:var(--blue);color:#fff} tr:nth-child(even) td{background:#EFF5FA}
+  code{background:#0B2C4A;color:#CFE8F7;border-radius:8px;padding:16px;display:block;overflow-x:auto;white-space:pre;font-size:.86rem}
+  .lampbox{background:#1c1c22;border-radius:18px;padding:16px 10px;width:110px;margin:8px auto;text-align:center}
+  .lamp{width:60px;height:60px;border-radius:50%;margin:8px auto;background:#33333d;transition:all .3s}
+  .lamp.r.on{background:#FF3B30;box-shadow:0 0 26px #FF3B30}.lamp.a.on{background:#FFCC00;box-shadow:0 0 26px #FFCC00}.lamp.g.on{background:#28D17C;box-shadow:0 0 26px #28D17C}
+  .action{font-weight:800;text-align:center;font-size:1.15rem}
+  .demo{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:640px){.demo{grid-template-columns:1fr}}
+  .warn{background:#FFF4E0;border:1px solid #E8A100;border-radius:12px;padding:14px 18px}
+  footer{background:var(--navy);color:#BFD9EA;margin-top:44px;padding:28px 0;font-size:.9rem}
+  .ok{color:var(--green);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🧪 Intelligent Decision Systems Laboratory (IDSL)</h1>
+    <p>An interactive Python laboratory for developing, simulating and analysing rule-based
+    intelligent decision systems — featuring academic grading automation, traffic-light control
+    simulation, explainable decision logic and software engineering demonstrations.</p>
+    <div class="badges">
+      <span class="badge">CSE 437 Practical</span><span class="badge">Python 3.11</span>
+      <span class="badge">Streamlit</span><span class="badge">65 tests passing</span><span class="badge">MIT</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/raw/refs/heads/main/IDSL.zip">⬇️ Download IDSL.zip</a>
+      <a class="btn btn-ghost" href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/blob/main/docs/IDSL_Practical_Report.docx">📄 Practical Report (.docx)</a>
+      <a class="btn btn-ghost" href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory">View source on GitHub</a>
+    </div>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#grading">Grading</a><a href="#traffic">Traffic</a><a href="#ml">Rule-Based vs ML</a>
+  <a href="#setup">Setup &amp; Libraries</a><a href="#run">Run the app</a><a href="#requirements">Requirements</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="grading">
+    <h2>🎓 Module One — Intelligent Academic Grading System</h2>
+    <p>A configurable, explainable rule-based grading engine. Change the boundaries in the app —
+    no code edits — and every decision shows its score, the rule evaluated, the boundary, the
+    grade, the remark and <em>why</em> the rule matched. Includes validation, rankings, class
+    statistics (mean, median, standard deviation, pass rate), search/filter and CSV import/export.</p>
+    <div class="grid">
+      <div class="card"><h3>Default scale (proposed, editable)</h3><p>A 70–100 Excellent · B 60–69 Very Good · C 50–59 Good · D 45–49 Fair · E 40–44 Pass · F 0–39 Fail. Pass mark 40.</p></div>
+      <div class="card"><h3>Explainability</h3><p>“Score 72 lies within the A band (70–100), so the rule ‘70 ≤ score ≤ 100 → A’ matches…” — every grade is auditable.</p></div>
+      <div class="card"><h3>Data</h3><p>Import CSV (<code style="display:inline;background:none;color:inherit;padding:0">student_id,name,score</code>) with per-row errors and duplicate detection; export the full class report.</p></div>
+    </div>
+    <figure><img src="assets/figure_grading_table.png" alt="Sample class results table"><figcaption>Sample-class results produced by the grading engine (mean 58.1, pass rate 80%).</figcaption></figure>
+    <div class="demo">
+      <figure><img src="assets/figure_grade_distribution.png" alt="Grade distribution chart"><figcaption>Grade distribution (Matplotlib).</figcaption></figure>
+      <figure><img src="assets/figure_score_histogram.png" alt="Score distribution histogram"><figcaption>Score distribution with pass mark (Seaborn).</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="traffic">
+    <h2>🚦 Module Two — Traffic-Light Decision System</h2>
+    <p>The lecturer’s simple rules — <strong>Red → STOP</strong>, <strong>Yellow → PREPARE TO STOP</strong>,
+    <strong>Green → GO</strong>, anything else reported as invalid — extended into a safe two-direction
+    finite-state machine with all-red clearance, countdowns, pedestrian requests, emergency hold
+    and fault (flashing-amber) safe states. North–South and East–West can never move together.</p>
+    <div class="card" style="max-width:420px;margin:0 auto">
+      <h3 style="text-align:center">Try the simple decision rules</h3>
+      <div class="lampbox"><div class="lamp r" id="l-r"></div><div class="lamp a" id="l-a"></div><div class="lamp g on" id="l-g"></div></div>
+      <p class="action" id="action">GO</p>
+      <p style="text-align:center"><button id="cycleBtn" class="btn btn-primary" style="border:1.5px solid var(--blue);cursor:pointer">Cycle signal ▸</button></p>
+    </div>
+    <figure><img src="assets/figure_traffic_panel.png" alt="Traffic simulator lamp states"><figcaption>Simulator phase change: while North–South moves, East–West stays RED.</figcaption></figure>
+    <figure><img src="assets/figure_traffic_fsm.png" alt="Traffic finite-state machine diagram"><figcaption>Finite-state machine: GREEN → YELLOW → ALL-RED clearance → other direction.</figcaption></figure>
+    <p class="warn">⚠️ Educational simulation only — not certified road infrastructure control software.</p>
+  </section>
+
+  <section id="ml">
+    <h2>🤖 Rule-Based AI versus Machine Learning</h2>
+    <p><strong>Rule-Based AI</strong> encodes human knowledge as explicit IF–THEN rules (like the grading
+    engine). <strong>Machine Learning</strong> fits a model to data (like IDSL’s clearly separated
+    scikit-learn demo, which never assigns real grades). IDSL compares them across definition,
+    knowledge representation, learning, interpretability, flexibility and maintenance — and explains
+    the three limitations of rule-based systems: <strong>(1)</strong> limited flexibility,
+    <strong>(2)</strong> difficult maintenance as rules grow, <strong>(3)</strong> no automatic learning.</p>
+  </section>
+
+  <section id="setup">
+    <h2>⚙️ Setup — IDE &amp; Five Python Libraries</h2>
+    <div class="grid">
+      <div class="card"><h3>Recommended IDE: Visual Studio Code</h3><p>Free, with Python/Pylance extensions, debugger, integrated terminal &amp; Git. Download: <a href="https://code.visualstudio.com/download">code.visualstudio.com/download</a></p></div>
+      <div class="card"><h3>Five libraries (verified)</h3><p><strong>NumPy</strong> — class statistics · <strong>Pandas</strong> — CSV &amp; tables · <strong>Matplotlib</strong> — figures · <strong>Scikit-learn</strong> — ML demo · <strong>Seaborn</strong> — statistical charts</p></div>
+    </div>
+  </section>
+
+  <section id="run">
+    <h2>▶️ Run the Interactive App</h2>
+    <p>The full interactive application is a Python Streamlit app (run it locally in 2 minutes):</p>
+    <code>git clone https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory.git
+cd Intelligent-Decision-Systems-Laboratory
+python -m venv .venv &amp;&amp; source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python scripts/verify_install.py     # verifies the five libraries
+streamlit run app/main.py            # interactive lab (8 pages)
+pytest -q                            # 65 tests</code>
+    <p>Or run the headless demo: <code style="display:inline;background:none;color:inherit;padding:0">python scripts/run_grading_demo.py</code></p>
+    <figure><img src="assets/figure_architecture.png" alt="System architecture diagram"><figcaption>Modular architecture: UI separated from engines; ML demo kept apart from grading.</figcaption></figure>
+  </section>
+
+  <section id="requirements">
+    <h2>✅ Lecturer’s Requirements — Compliance</h2>
+    <table>
+      <tr><th>Requirement</th><th>Where</th><th>Status</th></tr>
+      <tr><td>1. Recommend one IDE</td><td>VS Code — Setup section above</td><td class="ok">✔ Done</td></tr>
+      <tr><td>2. Install a Python IDE</td><td>Step-by-step in docs/INSTALLATION.md</td><td class="ok">✔ Done</td></tr>
+      <tr><td>3. Install five Python libraries</td><td>requirements.txt + verify_install.py</td><td class="ok">✔ Done</td></tr>
+      <tr><td>4. Grading system program</td><td>Grading module + app page</td><td class="ok">✔ Done</td></tr>
+      <tr><td>5. Traffic-light decision system</td><td>Decision rules + FSM simulator</td><td class="ok">✔ Done</td></tr>
+      <tr><td>6. Rule-Based AI vs Machine Learning</td><td>Education module + ML demo</td><td class="ok">✔ Done</td></tr>
+      <tr><td>7. Three limitations of Rule-Based AI</td><td>Education module (with mitigations)</td><td class="ok">✔ Done</td></tr>
+    </table>
+    <p style="margin-top:14px">📄 <a href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/blob/main/docs/IDSL_Practical_Report.docx">Download the CSE 437 practical report (.docx)</a> ·
+    ⬇️ <a href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/raw/refs/heads/main/IDSL.zip">Download IDSL.zip</a> ·
+    📚 <a href="https://github.com/FEMZYKENTLTD/Intelligent-Decision-Systems-Laboratory/blob/main/README.md">Read the README</a></p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>IDSL — Intelligent Decision Systems Laboratory</strong> · CSE 437 Practical Project · MIT License</p>
+  <p>Static showcase site published with GitHub Pages. The interactive Streamlit application runs locally (see “Run the Interactive App”). Educational software only — the traffic simulator is not certified road control software.</p>
+</div></footer>
+
+<script>
+  var states = [
+    {id:'l-g', action:'GO',                     colour:'#1E9E57'},
+    {id:'l-a', action:'PREPARE TO STOP',        colour:'#E8A100'},
+    {id:'l-r', action:'STOP',                   colour:'#D93A2B'}
+  ];
+  var i = 0;
+  document.getElementById('cycleBtn').addEventListener('click', function(){
+    states.forEach(function(s){ document.getElementById(s.id).classList.remove('on'); });
+    i = (i + 1) % states.length;
+    var s = states[i];
+    var el = document.getElementById(s.id); el.classList.add('on');
+    var a = document.getElementById('action'); a.textContent = s.action; a.style.color = s.colour;
+  });
+</script>
+</body>
+</html>
