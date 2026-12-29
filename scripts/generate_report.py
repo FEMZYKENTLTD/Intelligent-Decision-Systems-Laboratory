@@ -137,6 +137,7 @@ def build():
         ("Student Name:", "KERIPE OLUFEMI BENUA"),
         ("Matriculation Number:", "230591272"),
         ("Course:", "CSE 437"),
+        ("Lecturer:", "Dr Oloyede"),
         ("Date:", "DECEMBER 21ST, 2026"),
     ]:
         p = para(doc, "", align=WD_ALIGN_PARAGRAPH.CENTER, space_after=2)

@@ -7,7 +7,7 @@
 
 **CSE 437 Practical Project** · Python 3.11 · Streamlit · Pytest
 
-**Submitted by:** KERIPE OLUFEMI BENUA (Matriculation Number: 230591272) - Lagos State University, Ojo - CSE 437 - December 21st, 2026
+**Submitted by:** KERIPE OLUFEMI BENUA (Matriculation Number: 230591272) - Lagos State University, Ojo - CSE 437 - Lecturer: Dr Oloyede - December 21st, 2026
 
 IDSL fulfils every requirement of the CSE 437 practical assignment - recommending
 and installing an IDE (Visual Studio Code), installing five Python libraries
